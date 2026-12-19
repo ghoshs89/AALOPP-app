@@ -10,4 +10,4 @@ build_tools="${ANDROID_HOME:?}/build-tools/36.0.0"
 identity=$("$build_tools/aapt" dump badging "$apk" | sed -n '1p')
 [[ "$identity" == "package: name='com.puzzlequest.app' versionCode='$code' versionName='$version' "* ]]
 signature=$("$build_tools/apksigner" verify --print-certs "$apk")
-grep -Fxq "Signer #1 certificate SHA-256 digest: df06125b10888e172a1c8c649f1db634a633b773296f7337c9085ebbd8aa4d3d" <<< "$signature"
+grep -Fxq "Signer #1 certificate SHA-256 digest: e7ebb04ce26615c029ba28e39eef8e9828043bc285e7f3d92dfd857bb8aa02e5" <<< "$signature"
