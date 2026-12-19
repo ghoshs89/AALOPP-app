@@ -70,6 +70,8 @@ import com.puzzlequest.app.data.content.ContentBank
 import com.puzzlequest.app.data.db.StudentRecord
 import com.puzzlequest.app.data.model.StrandLabels
 import com.puzzlequest.app.data.repository.LearnerRepository
+import com.puzzlequest.app.sync.SyncPhase
+import com.puzzlequest.app.sync.SyncRepository
 import com.puzzlequest.app.engine.AttemptRecord
 import com.puzzlequest.app.engine.DailyChallengeEngine
 import com.puzzlequest.app.engine.DailyChallengePlan
@@ -112,6 +114,7 @@ fun ChooseThemeScreen(
     students: List<StudentRecord>,
     contentBank: ContentBank,
     repository: LearnerRepository,
+    syncRepository: SyncRepository? = null,
     onSelectStudent: (String) -> Unit,
     onOpenParent: () -> Unit,
     onStartDailyChallenge: () -> Unit,
@@ -122,6 +125,7 @@ fun ChooseThemeScreen(
     var selectedFilter by rememberSaveable { mutableStateOf(PuzzleCategoryFilter.ALL) }
     var showPlayerMenu by remember { mutableStateOf(false) }
     val dataVersion by repository.dataVersion.collectAsStateWithLifecycle()
+    val syncStatus = syncRepository?.status?.collectAsStateWithLifecycle()?.value
     var today by remember { mutableStateOf(Dates.today()) }
     LifecycleResumeEffect(Unit) {
         today = Dates.today()
@@ -454,31 +458,60 @@ fun ChooseThemeScreen(
 
                 val grownUpsDesc = stringResource(R.string.grown_ups_settings_desc)
                 Row(
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .clip(RoundedCornerShape(50))
-                        .background(QuestColors.BgMid.copy(alpha = 0.9f))
-                        .border(1.dp, Color.White.copy(alpha = 0.16f), RoundedCornerShape(50))
-                        .clickable(onClick = onOpenParent)
-                        .minimumInteractiveComponentSize()
-                        .padding(horizontal = 14.dp, vertical = 8.dp)
-                        .semantics { contentDescription = grownUpsDesc }
-                        .testTag("grown_ups_button"),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Icon(
-                        imageVector = Icons.Outlined.AdminPanelSettings,
-                        contentDescription = null,
-                        tint = QuestColors.CreamDim,
-                        modifier = Modifier.size(19.dp),
-                    )
-                    Text(
-                        text = stringResource(R.string.grown_ups),
-                        color = QuestColors.CreamDim,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 14.sp,
-                    )
+                    if (syncStatus?.isSignedIn == true) {
+                        val badgeText = when {
+                            syncStatus.phase == SyncPhase.SYNCING -> "Syncing"
+                            syncStatus.phase == SyncPhase.ERROR -> "Sync paused"
+                            syncStatus.pendingCount > 0 -> "${syncStatus.pendingCount} pending"
+                            else -> "Synced"
+                        }
+                        val badgeColor = when {
+                            syncStatus.phase == SyncPhase.ERROR -> QuestColors.Danger
+                            syncStatus.pendingCount > 0 || syncStatus.phase == SyncPhase.SYNCING -> QuestColors.Gold
+                            else -> QuestColors.MossLight
+                        }
+                        Text(
+                            text = badgeText,
+                            color = badgeColor,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 11.sp,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(50))
+                                .background(QuestColors.BgMid.copy(alpha = 0.85f))
+                                .border(1.dp, badgeColor.copy(alpha = 0.35f), RoundedCornerShape(50))
+                                .padding(horizontal = 10.dp, vertical = 5.dp),
+                        )
+                    }
+                    Row(
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .clip(RoundedCornerShape(50))
+                            .background(QuestColors.BgMid.copy(alpha = 0.9f))
+                            .border(1.dp, Color.White.copy(alpha = 0.16f), RoundedCornerShape(50))
+                            .clickable(onClick = onOpenParent)
+                            .minimumInteractiveComponentSize()
+                            .padding(horizontal = 14.dp, vertical = 8.dp)
+                            .semantics { contentDescription = grownUpsDesc }
+                            .testTag("grown_ups_button"),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.AdminPanelSettings,
+                            contentDescription = null,
+                            tint = QuestColors.CreamDim,
+                            modifier = Modifier.size(19.dp),
+                        )
+                        Text(
+                            text = stringResource(R.string.grown_ups),
+                            color = QuestColors.CreamDim,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 14.sp,
+                        )
+                    }
                 }
             }
 

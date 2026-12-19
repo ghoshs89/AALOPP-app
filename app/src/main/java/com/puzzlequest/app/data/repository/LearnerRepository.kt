@@ -11,14 +11,22 @@ import com.puzzlequest.app.data.db.PuzzleQuestDatabase
 import com.puzzlequest.app.data.db.StudentRecord
 import com.puzzlequest.app.data.history.HistoryImportResult
 import com.puzzlequest.app.data.history.PracticeHistory
+import com.puzzlequest.app.sync.OutboxEntry
+import com.puzzlequest.app.sync.SyncCodec
+import com.puzzlequest.app.sync.SyncDatabaseOps
+import com.puzzlequest.app.sync.SyncRepository
+import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
 
-class LearnerRepository(context: Context) {
-    private val db = PuzzleQuestDatabase(context)
+class LearnerRepository(
+    context: Context,
+    private val db: PuzzleQuestDatabase = PuzzleQuestDatabase(context),
+    private val syncRepository: SyncRepository? = null,
+) {
     private val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
     private val _students = MutableStateFlow<List<StudentRecord>>(emptyList())
@@ -30,14 +38,34 @@ class LearnerRepository(context: Context) {
     private val _dataVersion = MutableStateFlow(0L)
     val dataVersion: StateFlow<Long> = _dataVersion.asStateFlow()
 
+    fun notifyExternalSync() {
+        _students.value = db.getAllStudents()
+        _dataVersion.update { it + 1 }
+    }
+
     suspend fun refreshStudents() {
         val list = withContext(Dispatchers.IO) { db.getAllStudents() }
         _students.value = list
     }
 
     suspend fun addStudent(name: String, avatar: String): StudentRecord {
-        val created = withContext(Dispatchers.IO) { db.insertStudent(name, avatar) }
+        val created = withContext(Dispatchers.IO) {
+            db.writableDatabase.transaction {
+                db.insertStudent(name, avatar).also { st ->
+                    SyncDatabaseOps.enqueueOutbox(
+                        this,
+                        OutboxEntry(
+                            id = "student:${st.id}",
+                            kind = "student",
+                            payloadJson = SyncCodec.studentItemJson(st).toString(),
+                            createdAtMs = System.currentTimeMillis(),
+                        ),
+                    )
+                }
+            }
+        }
         refreshStudents()
+        syncRepository?.triggerAsyncIfOnline("student_add")
         return created
     }
 
@@ -47,11 +75,33 @@ class LearnerRepository(context: Context) {
 
     suspend fun recordAttempt(attempt: AttemptEntity, sessionStartedAtMs: Long, daily: DailyChallengeRecord?) {
         withContext(Dispatchers.IO + NonCancellable) {
+            val now = System.currentTimeMillis()
             db.writableDatabase.transaction {
                 db.insertAttempt(attempt, sessionStartedAtMs)
-                if (daily != null) db.upsertDailyChallenge(daily)
+                SyncDatabaseOps.enqueueOutbox(
+                    this,
+                    OutboxEntry(
+                        id = "attempt:${SyncCodec.stripImportPrefix(attempt.id)}",
+                        kind = "attempt",
+                        payloadJson = SyncCodec.attemptItemJson(attempt, sessionStartedAtMs).toString(),
+                        createdAtMs = now,
+                    ),
+                )
+                if (daily != null) {
+                    db.upsertDailyChallenge(daily)
+                    SyncDatabaseOps.enqueueOutbox(
+                        this,
+                        OutboxEntry(
+                            id = "dailyChallenge:${daily.id}",
+                            kind = "dailyChallenge",
+                            payloadJson = SyncCodec.dailyChallengeItemJson(daily).toString(),
+                            createdAtMs = now,
+                        ),
+                    )
+                }
             }
             _dataVersion.update { it + 1 }
+            syncRepository?.triggerAsyncIfOnline("attempt")
         }
     }
 
@@ -64,7 +114,28 @@ class LearnerRepository(context: Context) {
 
     suspend fun endSession(sessionId: String, studentId: String, startedAtMs: Long, endedAtMs: Long) {
         withContext(Dispatchers.IO) {
-            db.upsertSession(sessionId, studentId, startedAtMs, endedAtMs)
+            val now = System.currentTimeMillis()
+            val cleanSessionId = SyncCodec.stripImportPrefix(sessionId)
+            val deterministicEndId = UUID.nameUUIDFromBytes("sessionEnd:$cleanSessionId:$endedAtMs".toByteArray()).toString()
+            db.writableDatabase.transaction {
+                db.upsertSession(sessionId, studentId, startedAtMs, endedAtMs)
+                SyncDatabaseOps.enqueueOutbox(
+                    this,
+                    OutboxEntry(
+                        id = "sessionEnd:$cleanSessionId",
+                        kind = "sessionEnd",
+                        payloadJson = SyncCodec.sessionEndItemJson(
+                            id = deterministicEndId,
+                            studentId = studentId,
+                            sessionId = cleanSessionId,
+                            sessionStartedAtMs = startedAtMs,
+                            endedAtMs = endedAtMs,
+                        ).toString(),
+                        createdAtMs = now,
+                    ),
+                )
+            }
+            syncRepository?.triggerAsyncIfOnline("session_end")
         }
     }
 
@@ -73,14 +144,46 @@ class LearnerRepository(context: Context) {
     }
 
     suspend fun addNote(studentId: String, body: String): ParentNoteRecord {
-        val note = withContext(Dispatchers.IO) { db.insertNote(studentId, body) }
+        val authorLabel = syncRepository?.authManager?.currentEmail() ?: "Parent"
+        val note = withContext(Dispatchers.IO) {
+            val now = System.currentTimeMillis()
+            db.writableDatabase.transaction {
+                db.insertNote(studentId, body, authorLabel).also { created ->
+                    SyncDatabaseOps.enqueueOutbox(
+                        this,
+                        OutboxEntry(
+                            id = "noteUpsert:${created.id}",
+                            kind = "noteUpsert",
+                            payloadJson = SyncCodec.noteUpsertItemJson(created).toString(),
+                            createdAtMs = now,
+                        ),
+                    )
+                }
+            }
+        }
         _dataVersion.update { it + 1 }
+        syncRepository?.triggerAsyncIfOnline("note_add")
         return note
     }
 
     suspend fun deleteNote(noteId: String) {
-        withContext(Dispatchers.IO) { db.deleteNote(noteId) }
+        withContext(Dispatchers.IO) {
+            val now = System.currentTimeMillis()
+            db.writableDatabase.transaction {
+                db.deleteNote(noteId)
+                SyncDatabaseOps.enqueueOutbox(
+                    this,
+                    OutboxEntry(
+                        id = "noteDelete:$noteId",
+                        kind = "noteDelete",
+                        payloadJson = SyncCodec.noteDeleteItemJson(noteId, now).toString(),
+                        createdAtMs = now,
+                    ),
+                )
+            }
+        }
         _dataVersion.update { it + 1 }
+        syncRepository?.triggerAsyncIfOnline("note_delete")
     }
 
     suspend fun getDailyChallenges(studentId: String): List<DailyChallengeRecord> = withContext(Dispatchers.IO) {

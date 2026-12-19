@@ -18,6 +18,9 @@ android {
         targetSdk = 36
         versionCode = major * 10000 + minor * 100 + patch
         versionName = releaseVersion
+        buildConfigField("String", "SUPABASE_URL", "\"https://strkaaarneqyhpxrpkxn.supabase.co\"")
+        buildConfigField("String", "SUPABASE_PUBLISHABLE_KEY", "\"sb_publishable_tUyyjWJkoAQPZW1YodaMTg_2N4S579n\"")
+        buildConfigField("String", "SYNC_BASE_URL", "\"https://aalopp.vercel.app\"")
     }
 
     signingConfigs {
@@ -77,5 +80,7 @@ dependencies {
     implementation(libs.coil.compose)
     implementation(libs.coil.svg)
     implementation(libs.androidsvg)
+    implementation("androidx.browser:browser:1.8.0")
+    implementation("androidx.work:work-runtime-ktx:2.10.0")
     testImplementation(libs.junit)
 }

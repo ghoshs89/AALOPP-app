@@ -78,6 +78,7 @@ import com.puzzlequest.app.engine.InsightsEngine
 import com.puzzlequest.app.engine.SessionSelector
 import com.puzzlequest.app.engine.SkillStateEngine
 import com.puzzlequest.app.engine.SkillStatus
+import com.puzzlequest.app.sync.SyncRepository
 import com.puzzlequest.app.ui.components.CategoryProgressChartCard
 import com.puzzlequest.app.ui.components.ChartCard
 import com.puzzlequest.app.ui.components.DailyColumnsChart
@@ -111,6 +112,7 @@ fun ParentScreen(
     onUnlockStateChange: (Boolean) -> Unit,
     onOpenReport: (String) -> Unit,
     onBack: () -> Unit,
+    syncRepository: SyncRepository? = null,
 ) {
     val students by repository.students.collectAsStateWithLifecycle()
     val dataVersion by repository.dataVersion.collectAsStateWithLifecycle()
@@ -496,6 +498,9 @@ private fun ParentUnlockedContent(
                         }
 
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            if (syncRepository != null) {
+                                CloudSyncCard(syncRepository = syncRepository)
+                            }
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(10.dp),

@@ -1,6 +1,7 @@
 package com.puzzlequest.app
 
 import android.app.Application
+import android.content.Intent
 import android.graphics.Color as AndroidColor
 import android.os.Bundle
 import android.os.SystemClock
@@ -38,6 +39,8 @@ import androidx.navigation.toRoute
 import com.puzzlequest.app.data.content.ContentBank
 import com.puzzlequest.app.data.repository.LearnerRepository
 import com.puzzlequest.app.engine.TtsController
+import com.puzzlequest.app.sync.SupabaseAuthManager
+import com.puzzlequest.app.sync.SyncRepository
 import com.puzzlequest.app.ui.screens.ChooseThemeScreen
 import com.puzzlequest.app.ui.screens.ParentScreen
 import com.puzzlequest.app.ui.screens.PlayerScreen
@@ -79,6 +82,7 @@ data class ReportRoute(val studentId: String)
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        handleAuthIntent(intent)
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(AndroidColor.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.dark(AndroidColor.TRANSPARENT),
@@ -89,10 +93,32 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleAuthIntent(intent)
+    }
+
+    private fun handleAuthIntent(incoming: Intent?) {
+        val data = incoming?.data ?: return
+        if (!SupabaseAuthManager.isAuthCallback(data)) return
+        incoming.data = null
+        val app = application as PuzzleQuestApplication
+        CoroutineScope(SupervisorJob() + Dispatchers.Main).launch {
+            val res = app.authManager.handleRedirectUri(data)
+            app.syncRepository.refreshSnapshot()
+            if (res.isSuccess) {
+                app.syncRepository.syncNow("oauth_login")
+            }
+        }
+    }
 }
 
 class AppServices(application: Application) : AndroidViewModel(application) {
-    val repository = LearnerRepository(application)
+    private val app = application as PuzzleQuestApplication
+    val repository: LearnerRepository = app.repository
+    val syncRepository: SyncRepository = app.syncRepository
     val tts = TtsController(application)
     val backgroundScope = CoroutineScope(
         SupervisorJob() + Dispatchers.IO + CoroutineExceptionHandler { _, e ->
@@ -171,6 +197,7 @@ private fun PuzzleQuestApp() {
     }
     LifecycleResumeEffect(Unit) {
         services.expireParentIfNeeded()
+        services.syncRepository.triggerAsyncIfOnline("foreground")
         onPauseOrDispose { }
     }
 
@@ -214,6 +241,7 @@ private fun PuzzleQuestApp() {
                     students = students,
                     contentBank = bank,
                     repository = repository,
+                    syncRepository = services.syncRepository,
                     onSelectStudent = { selectedId ->
                         services.selectStudent(selectedId)
                     },
@@ -292,6 +320,7 @@ private fun PuzzleQuestApp() {
                 ParentScreen(
                     contentBank = bank,
                     repository = repository,
+                    syncRepository = services.syncRepository,
                     unlocked = parentUnlocked,
                     onUnlockStateChange = { unlocked ->
                         services.setParentUnlocked(unlocked)

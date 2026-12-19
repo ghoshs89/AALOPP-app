@@ -116,12 +116,14 @@ class PuzzleQuestDatabase(context: Context) :
                 student_id TEXT NOT NULL REFERENCES students(id) ON DELETE CASCADE,
                 body TEXT NOT NULL,
                 author_label TEXT NOT NULL,
-                created_at_ms INTEGER NOT NULL
+                created_at_ms INTEGER NOT NULL,
+                deleted_at_ms INTEGER
             )
             """.trimIndent(),
         )
         db.execSQL("CREATE INDEX idx_notes_student_time ON parent_notes(student_id, created_at_ms)")
         createDailyChallengesTable(db)
+        createSyncTables(db)
 
         // Seed default learner profile matching prisma/seed.ts
         val seed = ContentValues().apply {
@@ -137,6 +139,35 @@ class PuzzleQuestDatabase(context: Context) :
         if (oldVersion < 2) {
             createDailyChallengesTable(db)
         }
+        if (oldVersion < 3) {
+            runCatching {
+                db.execSQL("ALTER TABLE parent_notes ADD COLUMN deleted_at_ms INTEGER")
+            }
+            createSyncTables(db)
+        }
+    }
+
+    private fun createSyncTables(db: SQLiteDatabase) {
+        db.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS sync_outbox (
+                id TEXT PRIMARY KEY,
+                kind TEXT NOT NULL,
+                payload_json TEXT NOT NULL,
+                created_at_ms INTEGER NOT NULL,
+                attempts INTEGER NOT NULL DEFAULT 0,
+                last_error TEXT
+            )
+            """.trimIndent(),
+        )
+        db.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS sync_meta (
+                key TEXT PRIMARY KEY,
+                value TEXT NOT NULL
+            )
+            """.trimIndent(),
+        )
     }
 
     private fun createDailyChallengesTable(db: SQLiteDatabase) {
@@ -327,7 +358,7 @@ class PuzzleQuestDatabase(context: Context) :
             """
             SELECT id, student_id, body, author_label, created_at_ms
             FROM parent_notes
-            WHERE student_id = ?
+            WHERE student_id = ? AND deleted_at_ms IS NULL
             ORDER BY created_at_ms DESC
             """.trimIndent(),
             arrayOf(studentId),
@@ -365,7 +396,9 @@ class PuzzleQuestDatabase(context: Context) :
     }
 
     fun deleteNote(noteId: String) {
-        writableDatabase.delete("parent_notes", "id = ?", arrayOf(noteId))
+        val now = System.currentTimeMillis()
+        val cv = ContentValues().apply { put("deleted_at_ms", now) }
+        writableDatabase.update("parent_notes", cv, "id = ?", arrayOf(noteId))
     }
 
     fun upsertDailyChallenge(record: DailyChallengeRecord) {
@@ -420,6 +453,6 @@ class PuzzleQuestDatabase(context: Context) :
 
     companion object {
         private const val DB_NAME = "puzzle_quest.db"
-        private const val DB_VERSION = 2
+        private const val DB_VERSION = 3
     }
 }
