@@ -208,6 +208,12 @@ object SyncDatabaseOps {
         }
     }
 
+    fun totalAttemptsCount(db: PuzzleQuestDatabase): Int {
+        db.readableDatabase.rawQuery("SELECT COUNT(*) FROM attempts", null).use { c ->
+            return if (c.moveToFirst()) c.getInt(0) else 0
+        }
+    }
+
     fun readOutboxBatch(db: PuzzleQuestDatabase, limit: Int = 50): List<OutboxEntry> {
         val rows = mutableListOf<OutboxEntry>()
         db.readableDatabase.rawQuery(
@@ -467,13 +473,21 @@ object SyncDatabaseOps {
 
     private fun applyServerStateInTransaction(sqlite: SQLiteDatabase, state: SyncStateResponse) {
         for (st in state.students) {
+            var studentExists = false
+            sqlite.rawQuery("SELECT 1 FROM students WHERE id = ? LIMIT 1", arrayOf(st.id)).use { c ->
+                studentExists = c.moveToFirst()
+            }
             val cv = ContentValues().apply {
                 put("id", st.id)
                 put("name", st.name)
                 put("avatar", st.avatar)
                 put("created_at_ms", SyncCodec.parseIsoMs(st.createdAt))
             }
-            sqlite.replaceOrThrow("students", null, cv)
+            if (studentExists) {
+                sqlite.update("students", cv, "id = ?", arrayOf(st.id))
+            } else {
+                sqlite.insertOrThrow("students", null, cv)
+            }
         }
 
         for (session in state.sessions) {

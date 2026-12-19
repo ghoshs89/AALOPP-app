@@ -149,7 +149,8 @@ class SyncRepository(
         reason: String,
     ): SyncOutcome {
         try {
-            val firstSyncDone = SyncDatabaseOps.getMeta(db, SyncDatabaseOps.META_FIRST_SYNC_DONE) == "1"
+            val firstSyncDone = SyncDatabaseOps.getMeta(db, SyncDatabaseOps.META_FIRST_SYNC_DONE) == "1" &&
+                (SyncDatabaseOps.totalAttemptsCount(db) > 0 || SyncDatabaseOps.pendingOutboxCount(db) > 0)
             var dataChanged = false
 
             if (!firstSyncDone) {

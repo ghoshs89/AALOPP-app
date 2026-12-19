@@ -145,6 +145,11 @@ class PuzzleQuestDatabase(context: Context) :
             }
             createSyncTables(db)
         }
+        if (oldVersion < 4) {
+            runCatching {
+                db.execSQL("DELETE FROM sync_meta WHERE key IN ('first_sync_done', 'last_synced_at')")
+            }
+        }
     }
 
     private fun createSyncTables(db: SQLiteDatabase) {
@@ -453,6 +458,6 @@ class PuzzleQuestDatabase(context: Context) :
 
     companion object {
         private const val DB_NAME = "puzzle_quest.db"
-        private const val DB_VERSION = 3
+        private const val DB_VERSION = 4
     }
 }
