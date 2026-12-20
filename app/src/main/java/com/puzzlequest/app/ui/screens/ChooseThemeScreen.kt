@@ -76,6 +76,7 @@ import com.puzzlequest.app.engine.AttemptRecord
 import com.puzzlequest.app.engine.DailyChallengeEngine
 import com.puzzlequest.app.engine.DailyChallengePlan
 import com.puzzlequest.app.engine.Dates
+import com.puzzlequest.app.engine.FocusQuest
 import com.puzzlequest.app.engine.ProgressPointsSummary
 import com.puzzlequest.app.engine.SessionSelector
 import com.puzzlequest.app.ui.components.DailyChallengeCard
@@ -182,6 +183,22 @@ fun ChooseThemeScreen(
     fun buildPacks(filter: PuzzleCategoryFilter): List<PuzzlePackItem> {
         val packs = mutableListOf<PuzzlePackItem>()
 
+        val focusIxlSkills = contentBank.skills.filter { FocusQuest.isIxlSkill(it.code) }.map { it.code }.toSet()
+        val focusIxlCount = countQuestionsForSkills(focusIxlSkills)
+        val focusIxlPack = if (focusIxlCount > 0) {
+            PuzzlePackItem(
+                id = "focus_ixl",
+                title = "Race Track Focus Quest",
+                emoji = "🏁",
+                subtitle = "Measurement, clocks, bar graphs, rounding, quads & evidence",
+                footer = "Featured growth quest",
+                puzzleCount = focusIxlCount,
+                categoryKey = FocusQuest.IXL_CATEGORY_KEY,
+            )
+        } else {
+            null
+        }
+
         when (filter) {
             PuzzleCategoryFilter.ALL -> {
                 packs += PuzzlePackItem(
@@ -193,6 +210,7 @@ fun ChooseThemeScreen(
                     puzzleCount = reviewed.size,
                     isHero = true,
                 )
+                focusIxlPack?.let { packs += it }
                 playableThemes.forEach { theme ->
                     val skillNames = theme.skills.mapNotNull { skillsByCode[it]?.name }.take(4).joinToString(", ")
                     packs += PuzzlePackItem(
@@ -226,7 +244,7 @@ fun ChooseThemeScreen(
                         id = "domain_language",
                         title = "Reading and Languages",
                         emoji = "📖",
-                        subtitle = "Reading comprehension, Spanish and French vocabulary",
+                        subtitle = "Reading comprehension, Spanish, French and Bengali vocabulary",
                         footer = "Focused language practice",
                         puzzleCount = langCount,
                         categoryKey = "domain:LANGUAGES",
@@ -246,6 +264,7 @@ fun ChooseThemeScreen(
                     isHero = true,
                     categoryKey = "domain:MATHEMATICS",
                 )
+                focusIxlPack?.let { packs += it }
                 val mathStrands = listOf(
                     "OPERATIONS_ALGEBRA" to "➕",
                     "NUMBER_BASE_TEN" to "🔟",
@@ -317,7 +336,7 @@ fun ChooseThemeScreen(
                     id = "hero_language",
                     title = "All Reading & Language puzzles",
                     emoji = "📖",
-                    subtitle = "Stories, inference, Spanish and French words",
+                    subtitle = "Stories, inference, Spanish, French and Bengali words",
                     footer = null,
                     puzzleCount = countQuestionsForSkills(langSkills.map { it.code }.toSet()),
                     isHero = true,
@@ -329,6 +348,7 @@ fun ChooseThemeScreen(
                         val emoji = when {
                             sk.code.contains("ES") -> "🇪🇸"
                             sk.code.contains("FR") -> "🇫🇷"
+                            sk.code.contains("BN") -> "🇮🇳"
                             else -> "📚"
                         }
                         packs += PuzzlePackItem(

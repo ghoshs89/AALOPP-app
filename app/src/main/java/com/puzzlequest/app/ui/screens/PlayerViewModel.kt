@@ -14,6 +14,7 @@ import com.puzzlequest.app.engine.AttemptRecord
 import com.puzzlequest.app.engine.DailyChallengeEngine
 import com.puzzlequest.app.engine.DailyChallengePlan
 import com.puzzlequest.app.engine.Dates
+import com.puzzlequest.app.engine.FocusQuest
 import com.puzzlequest.app.engine.Grading
 import com.puzzlequest.app.engine.PlayerResponse
 import com.puzzlequest.app.engine.SessionOptions
@@ -190,6 +191,9 @@ class PlayerViewModel(
                 val chosenTheme = themeId?.let { id -> contentBank.themes.firstOrNull { it.id == id } }
                 val categorySkills: Set<String>? = when {
                     chosenTheme != null -> chosenTheme.skills.toSet()
+                    categoryKey == FocusQuest.IXL_CATEGORY_KEY -> {
+                        contentBank.skills.filter { FocusQuest.isIxlSkill(it.code) }.map { it.code }.toSet()
+                    }
                     categoryKey != null && categoryKey.startsWith("domain:") -> {
                         val domain = categoryKey.removePrefix("domain:")
                         contentBank.skills.filter { it.domain == domain }.map { it.code }.toSet()
@@ -212,6 +216,7 @@ class PlayerViewModel(
                         themeSkills = contentBank.themes.flatMap { it.skills }.toSet(),
                         onlySkills = categorySkills?.takeIf { it.isNotEmpty() },
                         pureCategory = chosenTheme == null && categorySkills != null,
+                        nowMs = System.currentTimeMillis(),
                     ),
                 )
                 reasons = plan.picks.associate { it.questionId to it.reason }
@@ -326,11 +331,13 @@ class PlayerViewModel(
         tts.speakParts(SpeechFormatter.questionSpeechParts(q))
     }
 
-    fun hearForeignPrompt() {
+    fun hearForeignPrompt(slow: Boolean = false) {
         val listen = _uiState.value.currentQuestion?.listen ?: return
         listenCount += 1
-        tts.speak(listen.text, listen.lang)
+        tts.speak(listen.text, listen.lang, rate = if (slow) 0.65f else 0.85f)
     }
+
+    fun isListenLanguageAvailable(lang: String): Boolean = tts.isLanguageAvailable(lang)
 
     fun selectChoice(index: Int) {
         markAction()

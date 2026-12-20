@@ -190,6 +190,234 @@
     "reviewStatus": "reviewed"
   },
   {
+    "id": "ixl-cmp-car-key-in",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-LENGTH",
+      "MATH-OA-ADD-SUB"
+    ],
+    "language": "en",
+    "prompt": "How many inches longer is the car than the key?",
+    "visual": {
+      "kind": "ruler",
+      "unit": "in",
+      "length": 12,
+      "start": 1,
+      "end": 11,
+      "object": "car",
+      "compare": {
+        "start": 2,
+        "end": 6,
+        "object": "key"
+      }
+    },
+    "hint": "Measure the car first (1 to 11), then measure the key (2 to 6), then subtract.",
+    "answer": {
+      "type": "numeric",
+      "value": 6,
+      "unit": "inches"
+    },
+    "explanation": "The car is 11 - 1 = 10 inches long. The key is 6 - 2 = 4 inches long. 10 - 4 = 6 inches longer.",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-cmp-truck-crayon-in",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-LENGTH",
+      "MATH-OA-ADD-SUB"
+    ],
+    "language": "en",
+    "prompt": "How many inches longer is the truck than the crayon?",
+    "visual": {
+      "kind": "ruler",
+      "unit": "in",
+      "length": 12,
+      "start": 0,
+      "end": 10,
+      "object": "truck",
+      "compare": {
+        "start": 3,
+        "end": 7,
+        "object": "crayon"
+      }
+    },
+    "hint": "Measure the truck first (0 to 10), then measure the crayon (3 to 7), then subtract.",
+    "answer": {
+      "type": "numeric",
+      "value": 6,
+      "unit": "inches"
+    },
+    "explanation": "The truck is 10 - 0 = 10 inches long. The crayon is 7 - 3 = 4 inches long. 10 - 4 = 6 inches longer.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-cmp-bus-pencil-cm",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-LENGTH",
+      "MATH-OA-ADD-SUB"
+    ],
+    "language": "en",
+    "prompt": "How many centimeters longer is the bus than the pencil?",
+    "visual": {
+      "kind": "ruler",
+      "unit": "cm",
+      "length": 15,
+      "start": 1,
+      "end": 14,
+      "object": "bus",
+      "compare": {
+        "start": 4,
+        "end": 10,
+        "object": "pencil"
+      }
+    },
+    "hint": "Measure the bus first (1 to 14), then measure the pencil (4 to 10), then subtract.",
+    "answer": {
+      "type": "numeric",
+      "value": 7,
+      "unit": "centimeters"
+    },
+    "explanation": "The bus is 14 - 1 = 13 centimeters long. The pencil is 10 - 4 = 6 centimeters long. 13 - 6 = 7 centimeters longer.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-cmp-car-crayon-cm",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-LENGTH",
+      "MATH-OA-ADD-SUB"
+    ],
+    "language": "en",
+    "prompt": "How many centimeters longer is the car than the crayon?",
+    "visual": {
+      "kind": "ruler",
+      "unit": "cm",
+      "length": 14,
+      "start": 2,
+      "end": 12,
+      "object": "car",
+      "compare": {
+        "start": 5,
+        "end": 9,
+        "object": "crayon"
+      }
+    },
+    "hint": "Measure the car first (2 to 12), then measure the crayon (5 to 9), then subtract.",
+    "answer": {
+      "type": "numeric",
+      "value": 6,
+      "unit": "centimeters"
+    },
+    "explanation": "The car is 12 - 2 = 10 centimeters long. The crayon is 9 - 5 = 4 centimeters long. 10 - 4 = 6 centimeters longer.",
+    "difficulty": {
+      "band": 4,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-cmp-truck-key-in",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-LENGTH",
+      "MATH-OA-ADD-SUB"
+    ],
+    "language": "en",
+    "prompt": "How many inches longer is the truck than the key?",
+    "visual": {
+      "kind": "ruler",
+      "unit": "in",
+      "length": 11,
+      "start": 2,
+      "end": 10,
+      "object": "truck",
+      "compare": {
+        "start": 1,
+        "end": 4,
+        "object": "key"
+      }
+    },
+    "hint": "Measure the truck first (2 to 10), then measure the key (1 to 4), then subtract.",
+    "answer": {
+      "type": "numeric",
+      "value": 5,
+      "unit": "inches"
+    },
+    "explanation": "The truck is 10 - 2 = 8 inches long. The key is 4 - 1 = 3 inches long. 8 - 3 = 5 inches longer.",
+    "difficulty": {
+      "band": 4,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-cmp-bus-car-cm",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-LENGTH",
+      "MATH-OA-ADD-SUB"
+    ],
+    "language": "en",
+    "prompt": "How many centimeters longer is the bus than the car?",
+    "visual": {
+      "kind": "ruler",
+      "unit": "cm",
+      "length": 15,
+      "start": 0,
+      "end": 15,
+      "object": "bus",
+      "compare": {
+        "start": 3,
+        "end": 9,
+        "object": "car"
+      }
+    },
+    "hint": "Measure the bus first (0 to 15), then measure the car (3 to 9), then subtract.",
+    "answer": {
+      "type": "numeric",
+      "value": 9,
+      "unit": "centimeters"
+    },
+    "explanation": "The bus is 15 - 0 = 15 centimeters long. The car is 9 - 3 = 6 centimeters long. 15 - 6 = 9 centimeters longer.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
     "id": "ixl-bar2-laps-combined",
     "source": {
       "kind": "original",
@@ -598,6 +826,142 @@
     "reviewStatus": "reviewed"
   },
   {
+    "id": "ixl-clk-2-25",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-TIME-5MIN"
+    ],
+    "language": "en",
+    "prompt": "Which digital clock shows the exact same time as this analog clock?",
+    "visual": {
+      "kind": "clock",
+      "hour": 2,
+      "minute": 25
+    },
+    "hint": "Check which hour number the short hand has already passed, then count by 5s to the long hand.",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "2:25",
+        "2:05",
+        "5:10",
+        "3:25"
+      ],
+      "correctIndex": 0
+    },
+    "explanation": "The short hand has passed 2 (not reached 3 yet), and the long hand points to 5, which is 25 minutes. On a digital clock that is 2:25.",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-clk-9-40",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-TIME-5MIN"
+    ],
+    "language": "en",
+    "prompt": "Which digital clock shows the exact same time as this analog clock?",
+    "visual": {
+      "kind": "clock",
+      "hour": 9,
+      "minute": 40
+    },
+    "hint": "Check which hour number the short hand has already passed, then count by 5s to the long hand.",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "10:40",
+        "9:08",
+        "9:40",
+        "8:45"
+      ],
+      "correctIndex": 2
+    },
+    "explanation": "The short hand has passed 9 (not reached 10 yet), and the long hand points to 8, which is 40 minutes. On a digital clock that is 9:40.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-clk-4-50",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-TIME-5MIN"
+    ],
+    "language": "en",
+    "prompt": "Which digital clock shows the exact same time as this analog clock?",
+    "visual": {
+      "kind": "clock",
+      "hour": 4,
+      "minute": 50
+    },
+    "hint": "Check which hour number the short hand has already passed, then count by 5s to the long hand.",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "5:50",
+        "4:10",
+        "4:50",
+        "10:20"
+      ],
+      "correctIndex": 2
+    },
+    "explanation": "The short hand has passed 4 (not reached 5 yet), and the long hand points to 10, which is 50 minutes. On a digital clock that is 4:50.",
+    "difficulty": {
+      "band": 4,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-clk-12-20",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-TIME-5MIN"
+    ],
+    "language": "en",
+    "prompt": "Which digital clock shows the exact same time as this analog clock?",
+    "visual": {
+      "kind": "clock",
+      "hour": 12,
+      "minute": 20
+    },
+    "hint": "Check which hour number the short hand has already passed, then count by 5s to the long hand.",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "12:20",
+        "12:04",
+        "4:00",
+        "1:20"
+      ],
+      "correctIndex": 0
+    },
+    "explanation": "The short hand has passed 12 (not reached 1 yet), and the long hand points to 4, which is 20 minutes. On a digital clock that is 12:20.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
     "id": "ixl-round10-43",
     "source": {
       "kind": "original",
@@ -750,6 +1114,120 @@
     "reviewStatus": "reviewed"
   },
   {
+    "id": "ixl-round10-57",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-NBT-ROUNDING",
+      "MATH-NBT-PLACE-VALUE"
+    ],
+    "language": "en",
+    "prompt": "A race car stops at mile 57. Round 57 to the nearest ten.",
+    "visual": {
+      "kind": "numberLine",
+      "min": 50,
+      "max": 60,
+      "step": 1,
+      "mark": 57,
+      "label": "🏎️ 57"
+    },
+    "hint": "Look at the halfway mark (55). Is 57 below 55, or at/above 55?",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "50",
+        "57",
+        "40",
+        "60"
+      ],
+      "correctIndex": 3
+    },
+    "explanation": "On the number line, 57 is closer to 60 than to 50, so it rounds to 60.",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-round10-95",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-NBT-ROUNDING",
+      "MATH-NBT-PLACE-VALUE"
+    ],
+    "language": "en",
+    "prompt": "A race car stops at mile 95. Round 95 to the nearest ten.",
+    "visual": {
+      "kind": "numberLine",
+      "min": 90,
+      "max": 100,
+      "step": 1,
+      "mark": 95,
+      "label": "🏎️ 95"
+    },
+    "hint": "Look at the halfway mark (95). When a number lands right on the halfway mark, it rounds up to the next ten.",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "90",
+        "100",
+        "95",
+        "80"
+      ],
+      "correctIndex": 1
+    },
+    "explanation": "95 is right at the halfway point 95. By the rounding rule, halfway numbers round up to 100.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-round10-162",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-NBT-ROUNDING",
+      "MATH-NBT-PLACE-VALUE"
+    ],
+    "language": "en",
+    "prompt": "A race car stops at mile 162. Round 162 to the nearest ten.",
+    "visual": {
+      "kind": "numberLine",
+      "min": 160,
+      "max": 170,
+      "step": 1,
+      "mark": 162,
+      "label": "🏎️ 162"
+    },
+    "hint": "Look at the halfway mark (165). Is 162 below 165, or at/above 165?",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "170",
+        "162",
+        "160",
+        "150"
+      ],
+      "correctIndex": 2
+    },
+    "explanation": "On the number line, 162 is closer to 160 than to 170, so it rounds to 160.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
     "id": "ixl-round100-240",
     "source": {
       "kind": "original",
@@ -895,6 +1373,120 @@
       "correctIndex": 3
     },
     "explanation": "On the number line, 785 is closer to 800 than to 700, so 785 rounds to 800.",
+    "difficulty": {
+      "band": 4,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-round100-430",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-NBT-ROUNDING",
+      "MATH-NBT-PLACE-VALUE"
+    ],
+    "language": "en",
+    "prompt": "A rally route is 430 kilometers long. Round 430 to the nearest hundred.",
+    "visual": {
+      "kind": "numberLine",
+      "min": 400,
+      "max": 500,
+      "step": 10,
+      "mark": 430,
+      "label": "430 km"
+    },
+    "hint": "Find 450 in the middle of the number line. Is 430 closer to 400 or 500?",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "500",
+        "450",
+        "400",
+        "600"
+      ],
+      "correctIndex": 2
+    },
+    "explanation": "On the number line, 430 is closer to 400 than to 500, so 430 rounds to 400.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-round100-650",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-NBT-ROUNDING",
+      "MATH-NBT-PLACE-VALUE"
+    ],
+    "language": "en",
+    "prompt": "A rally route is 650 kilometers long. Round 650 to the nearest hundred.",
+    "visual": {
+      "kind": "numberLine",
+      "min": 600,
+      "max": 700,
+      "step": 10,
+      "mark": 650,
+      "label": "650 km"
+    },
+    "hint": "Find 650 in the middle of the number line. When a number lands right on the halfway mark, it rounds up to the next hundred.",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "600",
+        "650",
+        "700",
+        "800"
+      ],
+      "correctIndex": 2
+    },
+    "explanation": "650 is right at the halfway point 650, and halfway numbers round up to 700.",
+    "difficulty": {
+      "band": 4,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-round100-885",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-NBT-ROUNDING",
+      "MATH-NBT-PLACE-VALUE"
+    ],
+    "language": "en",
+    "prompt": "A rally route is 885 kilometers long. Round 885 to the nearest hundred.",
+    "visual": {
+      "kind": "numberLine",
+      "min": 800,
+      "max": 900,
+      "step": 10,
+      "mark": 885,
+      "label": "885 km"
+    },
+    "hint": "Find 850 in the middle of the number line. Is 885 closer to 800 or 900?",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "800",
+        "850",
+        "900",
+        "1000"
+      ],
+      "correctIndex": 2
+    },
+    "explanation": "On the number line, 885 is closer to 900 than to 800, so 885 rounds to 900.",
     "difficulty": {
       "band": 4,
       "basis": "author-estimate"
@@ -1313,6 +1905,183 @@
     "explanation": "Squares, rectangles, rhombuses and trapezoids all have 4 sides, so they are all quadrilaterals. Triangles (3), hexagons (6) and octagons (8) have a different number of sides.",
     "difficulty": {
       "band": 4,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-quad-is-square-a-rectangle",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-GEO-QUADRILATERALS",
+      "MATH-GEO-SHAPES"
+    ],
+    "language": "en",
+    "prompt": "Why is every square also a special kind of rectangle?",
+    "hint": "Check the number of sides and square corners on both shapes.",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "All rectangles have 4 equal sides",
+        "It has 3 corners",
+        "Its sides are curved",
+        "It has 4 straight sides and 4 square corners"
+      ],
+      "correctIndex": 3
+    },
+    "explanation": "A rectangle is any quadrilateral with 4 square corners. Every square has 4 straight sides and 4 square corners, so every square is also a rectangle.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-quad-parallel-pairs",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-GEO-QUADRILATERALS",
+      "MATH-GEO-SHAPES"
+    ],
+    "language": "en",
+    "prompt": "A racing track tile has 4 straight sides and two pairs of parallel sides, with slanted corners and two long sides plus two short sides. What shape is it?",
+    "visual": {
+      "kind": "svg",
+      "alt": "A slanted parallelogram with two longer horizontal sides and two shorter slanted sides.",
+      "svg": "<svg viewBox=\"0 0 220 140\" width=\"220\" height=\"140\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"50,35 190,35 165,105 25,105\" fill=\"#ffd6a5\" stroke=\"#1d2f4b\" stroke-width=\"4\" stroke-linejoin=\"round\"/></svg>"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "Parallelogram",
+        "Square",
+        "Trapezoid",
+        "Triangle"
+      ],
+      "correctIndex": 0
+    },
+    "explanation": "Opposite sides are parallel and equal in length, while adjacent sides are different lengths and corners are slanted, so it is a parallelogram.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-quad-rhombus-vs-square",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-GEO-QUADRILATERALS",
+      "MATH-GEO-SHAPES"
+    ],
+    "language": "en",
+    "prompt": "A square and a rhombus both have 4 equal sides. What extra feature does a square always have?",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "Only one pair of parallel sides",
+        "Four square (right-angle) corners",
+        "Five corners",
+        "Different side lengths"
+      ],
+      "correctIndex": 1
+    },
+    "explanation": "Both shapes have 4 equal sides, and a square also has 4 square (90-degree) corners.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-quad-trapezoid-check",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-GEO-QUADRILATERALS",
+      "MATH-GEO-SHAPES"
+    ],
+    "language": "en",
+    "prompt": "Which shape has EXACTLY one pair of parallel sides?",
+    "visual": {
+      "kind": "svg",
+      "alt": "Four shapes labeled A through D: a rectangle, a parallelogram, a rhombus, and a trapezoid.",
+      "svg": "<svg viewBox=\"0 0 360 110\" width=\"360\" height=\"110\" xmlns=\"http://www.w3.org/2000/svg\"><g transform=\"translate(0, 0)\"><rect x=\"6\" y=\"6\" width=\"78\" height=\"98\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1d2f4b\" stroke-opacity=\"0.2\" stroke-width=\"2\"/><rect x=\"16\" y=\"30\" width=\"58\" height=\"34\" fill=\"#c8f2dc\" stroke=\"#1d2f4b\" stroke-width=\"3\"/><text x=\"45\" y=\"96\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#1d2f4b\">A</text></g><g transform=\"translate(90, 0)\"><rect x=\"6\" y=\"6\" width=\"78\" height=\"98\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1d2f4b\" stroke-opacity=\"0.2\" stroke-width=\"2\"/><polygon points=\"24,28 70,28 60,64 14,64\" fill=\"#b7d3f6\" stroke=\"#1d2f4b\" stroke-width=\"3\"/><text x=\"45\" y=\"96\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#1d2f4b\">B</text></g><g transform=\"translate(180, 0)\"><rect x=\"6\" y=\"6\" width=\"78\" height=\"98\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1d2f4b\" stroke-opacity=\"0.2\" stroke-width=\"2\"/><polygon points=\"45,18 68,45 45,72 22,45\" fill=\"#ffe08a\" stroke=\"#1d2f4b\" stroke-width=\"3\"/><text x=\"45\" y=\"96\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#1d2f4b\">C</text></g><g transform=\"translate(270, 0)\"><rect x=\"6\" y=\"6\" width=\"78\" height=\"98\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1d2f4b\" stroke-opacity=\"0.2\" stroke-width=\"2\"/><polygon points=\"28,26 62,26 72,66 18,66\" fill=\"#f7b7be\" stroke=\"#1d2f4b\" stroke-width=\"3\"/><text x=\"45\" y=\"96\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#1d2f4b\">D</text></g></svg>"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "Shape D",
+        "Shape A",
+        "Shape B",
+        "Shape C"
+      ],
+      "correctIndex": 0
+    },
+    "explanation": "Shape D is a trapezoid, which has exactly one pair of parallel sides (top and bottom). Shapes A, B and C each have two pairs of parallel sides.",
+    "difficulty": {
+      "band": 4,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-quad-perimeter-sides",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-GEO-QUADRILATERALS",
+      "MATH-MD-AREA-PERIMETER"
+    ],
+    "language": "en",
+    "prompt": "A rhombus-shaped pit sign has one side measuring 7 inches long. How far is it all the way around the sign?",
+    "hint": "Remember: all 4 sides of a rhombus are the same length.",
+    "answer": {
+      "type": "numeric",
+      "value": 28,
+      "unit": "inches"
+    },
+    "explanation": "A rhombus has 4 equal sides. 7 + 7 + 7 + 7 = 28 inches all the way around.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-quad-count-quads",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-GEO-QUADRILATERALS",
+      "MATH-GEO-SHAPES"
+    ],
+    "language": "en",
+    "prompt": "How many of these shapes are quadrilaterals: a triangle, a square, a trapezoid, a hexagon, and a rhombus?",
+    "hint": "Count only the shapes that have exactly 4 straight sides.",
+    "answer": {
+      "type": "numeric",
+      "value": 3,
+      "unit": "shapes"
+    },
+    "explanation": "Square (4 sides), trapezoid (4 sides), and rhombus (4 sides) are quadrilaterals. Triangle (3) and hexagon (6) are not. That makes 3 shapes.",
+    "difficulty": {
+      "band": 2,
       "basis": "author-estimate"
     },
     "reviewStatus": "reviewed"
@@ -1922,6 +2691,792 @@
     "explanation": "Protecting your head during a fall directly explains why wearing a helmet matters.",
     "difficulty": {
       "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-read-opinion-pit-crew-practice",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "LANG-EN-OPINION-EVIDENCE"
+    ],
+    "language": "en",
+    "prompt": "Noah says, \"Every tire changer on a Formula 1 team must practice a lot.\" Which detail from the passage best supports his opinion?",
+    "passage": "During a Formula 1 race, a car pulls into the pit lane for fresh tires. More than twenty crew members wait in exact spots. One lifts the front of the car with a jack, while others remove the old wheels and lock on new ones with fast air guns. When all four tires are tight, a green light flashes and the driver zooms back out in about two seconds.",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "They change all four tires in about two seconds using fast air guns",
+        "The car pulls into the pit lane",
+        "A green light flashes",
+        "Cars drive on tracks"
+      ],
+      "correctIndex": 0
+    },
+    "explanation": "Locking on four new tires accurately in just two seconds requires heavy practice and timing.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-read-opinion-charging-trip",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "LANG-EN-OPINION-EVIDENCE"
+    ],
+    "language": "en",
+    "prompt": "Priya says, \"Electric cars are ready for long highway trips.\" Which fact from the passage best supports her opinion?",
+    "passage": "Electric cars run on big batteries instead of burning gas. Because they have no tailpipe, they do not puff exhaust smoke into the street. Their motors are very quiet, so some electric cars play a gentle hum at low speeds to help walkers hear them coming. Drivers charge them at home overnight or at fast charging stations along the highway.",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "Fast charging stations are placed along the highway",
+        "Motors are very quiet",
+        "They have no tailpipe",
+        "They play a gentle hum"
+      ],
+      "correctIndex": 0
+    },
+    "explanation": "Fast charging stations along highways let drivers recharge on long trips.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-read-opinion-library",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "LANG-EN-OPINION-EVIDENCE"
+    ],
+    "language": "en",
+    "prompt": "Opinion: \"Visiting the library each week is helpful for kids.\" Which reason BEST supports this opinion?",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "Libraries usually have tables and chairs",
+        "Some books have green covers",
+        "Kids can borrow new books to read and learn about many topics for free",
+        "Libraries open on Tuesdays"
+      ],
+      "correctIndex": 2
+    },
+    "explanation": "Being able to borrow new books and learn for free is a clear, relevant benefit of visiting the library.",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-read-opinion-playground",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "LANG-EN-OPINION-EVIDENCE"
+    ],
+    "language": "en",
+    "prompt": "Opinion: \"Our town should plant more shade trees around the playground.\" Which reason BEST supports this opinion?",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "Trees have brown bark and roots",
+        "A playground has swings",
+        "Shade trees keep the slides cooler and protect kids on hot sunny days",
+        "Many birds fly south in winter"
+      ],
+      "correctIndex": 2
+    },
+    "explanation": "Keeping play equipment cooler and shading kids directly explains why planting shade trees helps the playground.",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-read-opinion-checklist",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "LANG-EN-OPINION-EVIDENCE"
+    ],
+    "language": "en",
+    "prompt": "Opinion: \"Astronauts should always use a checklist before launch.\" Which reason BEST supports this opinion?",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "Rockets are very tall and bright",
+        "A checklist helps make sure no important safety step is forgotten",
+        "Space suits are mostly white",
+        "Launch pads sit near the ocean"
+      ],
+      "correctIndex": 1
+    },
+    "explanation": "Making sure every safety step gets checked directly supports using a checklist before launch.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-read-opinion-sleep",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "LANG-EN-OPINION-EVIDENCE"
+    ],
+    "language": "en",
+    "prompt": "Opinion: \"Getting enough sleep helps race-car drivers perform better.\" Which reason BEST supports this opinion?",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "Race cars have bright numbers on their sides",
+        "Helmets often have tinted visors",
+        "Rested drivers stay alert and react faster to turns and flags",
+        "Trophies are shiny and heavy"
+      ],
+      "correctIndex": 2
+    },
+    "explanation": "Staying alert and reacting faster directly connects getting enough sleep to better racing performance.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-rt-bar-pit-diff",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-BAR-GRAPH",
+      "MATH-OA-ADD-SUB"
+    ],
+    "language": "en",
+    "prompt": "How many more pit-stop seconds did Gold take than Silver?",
+    "visual": {
+      "kind": "barChart",
+      "title": "Total pit-stop time (seconds)",
+      "unit": "sec",
+      "bars": [
+        {
+          "label": "Red",
+          "value": 12
+        },
+        {
+          "label": "Blue",
+          "value": 16
+        },
+        {
+          "label": "Silver",
+          "value": 8
+        },
+        {
+          "label": "Gold",
+          "value": 20
+        }
+      ]
+    },
+    "answer": {
+      "type": "numeric",
+      "value": 12,
+      "unit": "seconds"
+    },
+    "explanation": "Gold took 20 seconds and Silver took 8 seconds. 20 - 8 = 12 seconds.",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-rt-bar-pit-combo",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-BAR-GRAPH",
+      "MATH-OA-ADD-SUB"
+    ],
+    "language": "en",
+    "prompt": "How many pit-stop seconds did Red and Silver take together compared with Gold?",
+    "visual": {
+      "kind": "barChart",
+      "title": "Total pit-stop time (seconds)",
+      "unit": "sec",
+      "bars": [
+        {
+          "label": "Red",
+          "value": 12
+        },
+        {
+          "label": "Blue",
+          "value": 16
+        },
+        {
+          "label": "Silver",
+          "value": 8
+        },
+        {
+          "label": "Gold",
+          "value": 20
+        }
+      ]
+    },
+    "hint": "Add Red + Silver first, then compare with Gold.",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "Red and Silver are 4 sec faster",
+        "Gold is 4 sec faster",
+        "Same time (20 sec each)",
+        "Red and Silver are 8 sec slower"
+      ],
+      "correctIndex": 2
+    },
+    "explanation": "Red (12) + Silver (8) = 20 seconds, which is the exact same as Gold (20 seconds).",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-rt-bar-flags-total",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-BAR-GRAPH",
+      "MATH-OA-ADD-SUB"
+    ],
+    "language": "en",
+    "prompt": "How many practice laps did the driver complete from Monday through Thursday altogether?",
+    "visual": {
+      "kind": "barChart",
+      "title": "Practice laps each day",
+      "unit": "laps",
+      "bars": [
+        {
+          "label": "Mon",
+          "value": 6
+        },
+        {
+          "label": "Tue",
+          "value": 14
+        },
+        {
+          "label": "Wed",
+          "value": 10
+        },
+        {
+          "label": "Thu",
+          "value": 18
+        }
+      ]
+    },
+    "hint": "Pair easy tens: 6 + 14 and 10 + 18.",
+    "answer": {
+      "type": "numeric",
+      "value": 48,
+      "unit": "laps"
+    },
+    "explanation": "6 + 14 = 20, and 10 + 18 = 28. Together, 20 + 28 = 48 laps.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-rt-bar-flags-more",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-BAR-GRAPH",
+      "MATH-OA-ADD-SUB"
+    ],
+    "language": "en",
+    "prompt": "How many more laps did the driver do on Wednesday and Thursday combined than on Monday and Tuesday combined?",
+    "visual": {
+      "kind": "barChart",
+      "title": "Practice laps each day",
+      "unit": "laps",
+      "bars": [
+        {
+          "label": "Mon",
+          "value": 6
+        },
+        {
+          "label": "Tue",
+          "value": 14
+        },
+        {
+          "label": "Wed",
+          "value": 10
+        },
+        {
+          "label": "Thu",
+          "value": 18
+        }
+      ]
+    },
+    "answer": {
+      "type": "numeric",
+      "value": 8,
+      "unit": "laps"
+    },
+    "explanation": "Wed + Thu = 10 + 18 = 28 laps. Mon + Tue = 6 + 14 = 20 laps. 28 - 20 = 8 more laps.",
+    "difficulty": {
+      "band": 4,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-rt-bar-tickets-scale",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-BAR-GRAPH",
+      "MATH-OA-ADD-SUB"
+    ],
+    "language": "en",
+    "prompt": "How many more F1 tickets were sold than Kart tickets?",
+    "visual": {
+      "kind": "barChart",
+      "title": "Race tickets sold",
+      "unit": "tickets",
+      "bars": [
+        {
+          "label": "Kart",
+          "value": 15
+        },
+        {
+          "label": "Drift",
+          "value": 25
+        },
+        {
+          "label": "Rally",
+          "value": 20
+        },
+        {
+          "label": "F1",
+          "value": 30
+        }
+      ]
+    },
+    "answer": {
+      "type": "numeric",
+      "value": 15,
+      "unit": "tickets"
+    },
+    "explanation": "F1 sold 30 tickets and Kart sold 15 tickets. 30 - 15 = 15 more tickets.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-rt-bar-tickets-goal",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-BAR-GRAPH",
+      "MATH-OA-ADD-SUB"
+    ],
+    "language": "en",
+    "prompt": "How many Drift and Rally tickets were sold altogether?",
+    "visual": {
+      "kind": "barChart",
+      "title": "Race tickets sold",
+      "unit": "tickets",
+      "bars": [
+        {
+          "label": "Kart",
+          "value": 15
+        },
+        {
+          "label": "Drift",
+          "value": 25
+        },
+        {
+          "label": "Rally",
+          "value": 20
+        },
+        {
+          "label": "F1",
+          "value": 30
+        }
+      ]
+    },
+    "answer": {
+      "type": "numeric",
+      "value": 45,
+      "unit": "tickets"
+    },
+    "explanation": "Drift sold 25 tickets and Rally sold 20 tickets. 25 + 20 = 45 tickets.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-rt-elapsed-race-start",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-TIME-ELAPSED",
+      "MATH-MD-TIME-5MIN"
+    ],
+    "language": "en",
+    "prompt": "The clock shows when the warm-up lap starts. Racing begins 25 minutes later. What time does racing begin?",
+    "visual": {
+      "kind": "clock",
+      "hour": 2,
+      "minute": 15
+    },
+    "hint": "Add 25 minutes to 15 minutes.",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "2:35",
+        "2:50",
+        "3:15",
+        "2:40"
+      ],
+      "correctIndex": 3
+    },
+    "explanation": "The clock shows 2:15. Adding 25 minutes gives 15 + 25 = 40, so racing begins at 2:40.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-rt-elapsed-cross-hour",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-TIME-ELAPSED",
+      "MATH-MD-TIME-5MIN"
+    ],
+    "language": "en",
+    "prompt": "A kart session starts at the time shown on this clock and lasts 30 minutes. When does it end?",
+    "visual": {
+      "kind": "clock",
+      "hour": 4,
+      "minute": 45
+    },
+    "hint": "15 minutes brings you to 5:00. How many minutes are left to add?",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "5:05",
+        "4:75",
+        "5:15",
+        "5:30"
+      ],
+      "correctIndex": 2
+    },
+    "explanation": "From 4:45, 15 minutes reaches 5:00. Adding the remaining 15 minutes gives 5:15.",
+    "difficulty": {
+      "band": 4,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-rt-elapsed-pit-repair",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-TIME-ELAPSED",
+      "MATH-MD-TIME-5MIN"
+    ],
+    "language": "en",
+    "prompt": "A mechanic started fixing a wing at 1:20 and finished at 2:05. How many minutes did the fix take?",
+    "hint": "Jump from 1:20 to 2:00 first, then add 5 more minutes.",
+    "answer": {
+      "type": "numeric",
+      "value": 45,
+      "unit": "minutes"
+    },
+    "explanation": "From 1:20 to 2:00 is 40 minutes. Adding 5 minutes to reach 2:05 gives 45 minutes.",
+    "difficulty": {
+      "band": 4,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-rt-elapsed-checkered",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-TIME-ELAPSED",
+      "MATH-MD-TIME-5MIN"
+    ],
+    "language": "en",
+    "prompt": "This clock shows when the race ended. It lasted 40 minutes. What time did it start?",
+    "visual": {
+      "kind": "clock",
+      "hour": 3,
+      "minute": 50
+    },
+    "hint": "Subtract 40 minutes from 50 minutes.",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "3:20",
+        "4:30",
+        "3:05",
+        "3:10"
+      ],
+      "correctIndex": 3
+    },
+    "explanation": "The clock shows 3:50. Going back 40 minutes gives 50 - 40 = 10, so the race started at 3:10.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-rt-money-usd-sticker",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-MONEY",
+      "MATH-MD-COINS"
+    ],
+    "language": "en",
+    "prompt": "Count these US coins. How many cents do you have for a race sticker?",
+    "visual": {
+      "kind": "coins",
+      "currency": "USD",
+      "coins": [
+        "quarter",
+        "quarter",
+        "dime",
+        "nickel"
+      ]
+    },
+    "hint": "Start with the biggest coins: 25 + 25 = 50.",
+    "answer": {
+      "type": "numeric",
+      "value": 65,
+      "unit": "cents"
+    },
+    "explanation": "Two quarters (50¢) + one dime (10¢) + one nickel (5¢) = 65 cents.",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-rt-money-usd-change",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-MONEY",
+      "MATH-OA-ADD-SUB"
+    ],
+    "language": "en",
+    "prompt": "You pay with these US coins for a toy tire that costs 75 cents. How many cents of change should you get back?",
+    "visual": {
+      "kind": "coins",
+      "currency": "USD",
+      "coins": [
+        "quarter",
+        "quarter",
+        "quarter",
+        "dime",
+        "dime"
+      ]
+    },
+    "hint": "Count the coins first, then subtract 75.",
+    "answer": {
+      "type": "numeric",
+      "value": 20,
+      "unit": "cents"
+    },
+    "explanation": "Three quarters (75¢) + two dimes (20¢) = 95 cents. 95 - 75 = 20 cents in change.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-rt-money-cad-total",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-MONEY",
+      "MATH-MD-COINS"
+    ],
+    "language": "en",
+    "prompt": "How many cents are these Canadian coins worth altogether?",
+    "visual": {
+      "kind": "coins",
+      "currency": "CAD",
+      "coins": [
+        "loonie",
+        "quarter",
+        "quarter",
+        "dime"
+      ]
+    },
+    "hint": "Remember a loonie is worth 100 cents ($1).",
+    "answer": {
+      "type": "numeric",
+      "value": 160,
+      "unit": "cents"
+    },
+    "explanation": "One loonie (100¢) + two quarters (50¢) + one dime (10¢) = 160 cents ($1.60).",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-rt-money-cad-toonie",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-MONEY",
+      "MATH-OA-ADD-SUB"
+    ],
+    "language": "en",
+    "prompt": "A mini race car costs 250 cents ($2.50). You hand the clerk these Canadian coins. How much more do you need, in cents?",
+    "visual": {
+      "kind": "coins",
+      "currency": "CAD",
+      "coins": [
+        "toonie",
+        "quarter"
+      ]
+    },
+    "hint": "A toonie is 200 cents and a quarter is 25 cents.",
+    "answer": {
+      "type": "numeric",
+      "value": 25,
+      "unit": "cents"
+    },
+    "explanation": "One toonie (200¢) + one quarter (25¢) = 225 cents. 250 - 225 = 25 cents more.",
+    "difficulty": {
+      "band": 4,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-rt-money-usd-compare",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-MONEY",
+      "MATH-MD-COINS"
+    ],
+    "language": "en",
+    "prompt": "Which set of coins has the GREATEST value?",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "6 dimes and 3 pennies (63¢)",
+        "2 quarters and 2 dimes (70¢)",
+        "1 quarter and 4 dimes (65¢)",
+        "3 quarters and 1 nickel (80¢)"
+      ],
+      "correctIndex": 3
+    },
+    "explanation": "3 quarters (75¢) + 1 nickel (5¢) = 80¢, which is more than 63¢, 70¢, and 65¢.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "ixl-rt-money-usd-exact",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/ixl-targeted.ts"
+    },
+    "skills": [
+      "MATH-MD-MONEY",
+      "MATH-MD-COINS"
+    ],
+    "language": "en",
+    "prompt": "A pit-pass badge costs 85 cents. Which coin total pays for it with exact change?",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "3 quarters and 1 nickel",
+        "2 quarters and 3 dimes",
+        "2 quarters and 2 nickels",
+        "3 quarters and 1 dime"
+      ],
+      "correctIndex": 3
+    },
+    "explanation": "3 quarters (75¢) + 1 dime (10¢) = 85¢ exact change.",
+    "difficulty": {
+      "band": 3,
       "basis": "author-estimate"
     },
     "reviewStatus": "reviewed"

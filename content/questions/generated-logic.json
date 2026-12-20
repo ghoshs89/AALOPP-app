@@ -2129,5 +2129,531 @@
       "basis": "author-estimate"
     },
     "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lif-pit-flag-yellow",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/logic.ts"
+    },
+    "skills": [
+      "CS-CONDITIONAL"
+    ],
+    "language": "en",
+    "prompt": "On the race track: if the flag is yellow, slow down. If the flag is green, go full speed. If the flag is checkered, stop after the lap. Today the marshals wave the yellow flag. What should the driver do?",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "Slow down",
+        "Go full speed",
+        "Stop after the lap",
+        "Drive backwards"
+      ],
+      "correctIndex": 0
+    },
+    "explanation": "Yellow matches the first rule: slow down.",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lif-pit-stop-or-rule",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/logic.ts"
+    },
+    "skills": [
+      "CS-CONDITIONAL"
+    ],
+    "language": "en",
+    "prompt": "A race car pits if its tires are worn OR its gas tank is low. Car 7 has brand-new tires, and its gas tank is low. Does Car 7 pit?",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "Yes, because its gas tank is low",
+        "No, because its tires are new",
+        "Only if it rains",
+        "No, neither rule happened"
+      ],
+      "correctIndex": 0
+    },
+    "explanation": "OR means at least one condition needs to be true. Its gas tank is low, so Car 7 pits.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lif-robot-battery-rule",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/logic.ts"
+    },
+    "skills": [
+      "CS-CONDITIONAL",
+      "MATH-OA-ADD-SUB"
+    ],
+    "language": "en",
+    "prompt": "A delivery robot checks its battery: if battery is less than 20, go charge. Otherwise, deliver the package. Its battery is 18. What does it do?",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "Deliver the package",
+        "Both at once",
+        "Go charge",
+        "Turn off forever"
+      ],
+      "correctIndex": 2
+    },
+    "explanation": "18 is less than 20, so the first rule runs: go charge.",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lif-machine-add-or-double",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/logic.ts"
+    },
+    "skills": [
+      "CS-CONDITIONAL",
+      "MATH-OA-ADD-SUB"
+    ],
+    "language": "en",
+    "prompt": "A number machine has a rule: if the number is even, add 5. If it is odd, double it. You put in 8. What comes out?",
+    "answer": {
+      "type": "numeric",
+      "value": 13,
+      "unit": "number"
+    },
+    "explanation": "8 is even, so use the first rule: 8 + 5 = 13.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lif-machine-two-rounds-4",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/logic.ts"
+    },
+    "skills": [
+      "CS-CONDITIONAL",
+      "MATH-OA-ADD-SUB"
+    ],
+    "language": "en",
+    "prompt": "Rule: if the number is smaller than 6, add 4. Otherwise, subtract 2. Put in 3, then put the answer back in. What comes out the second time?",
+    "hint": "Round 1: start with 3. Round 2: use the answer from Round 1.",
+    "answer": {
+      "type": "numeric",
+      "value": 5
+    },
+    "explanation": "Round 1: 3 is smaller than 6, so 3 + 4 = 7. Round 2: 7 is NOT smaller than 6, so 7 - 2 = 5.",
+    "difficulty": {
+      "band": 4,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lif-not-raining-umbrella",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/logic.ts"
+    },
+    "skills": [
+      "CS-CONDITIONAL"
+    ],
+    "language": "en",
+    "prompt": "Rule: if it is NOT sunny, take a jacket. Today the sky is cloudy with no sun. What should you do?",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "Leave the jacket home",
+        "Wear sunglasses only",
+        "Take a jacket",
+        "Wait until next year"
+      ],
+      "correctIndex": 2
+    },
+    "explanation": "NOT sunny means cloudy or rainy. Since it is cloudy, the rule is true: take a jacket.",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lif-race-gate-and-number",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/logic.ts"
+    },
+    "skills": [
+      "CS-CONDITIONAL",
+      "MATH-NBT-ODD-EVEN"
+    ],
+    "language": "en",
+    "prompt": "A trophy gate opens only if a car number is greater than 10 AND even. Which car opens the gate?",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "Car 14",
+        "Car 8",
+        "Car 13",
+        "Car 9"
+      ],
+      "correctIndex": 0
+    },
+    "explanation": "Car 8 is too small. Car 13 is odd. Car 9 is both too small and odd. Only Car 14 is greater than 10 AND even.",
+    "difficulty": {
+      "band": 4,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lif-speed-boost-steps",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/logic.ts"
+    },
+    "skills": [
+      "CS-CONDITIONAL",
+      "CS-SEQUENCE"
+    ],
+    "language": "en",
+    "prompt": "A toy train reads 4 track tiles: STAR, DOT, STAR, STAR. Rule: on a STAR move 3 steps, on a DOT move 1 step. How many steps in all?",
+    "visual": {
+      "kind": "emoji",
+      "lines": [
+        "⭐ ⚪ ⭐ ⭐"
+      ]
+    },
+    "answer": {
+      "type": "numeric",
+      "value": 10,
+      "unit": "steps"
+    },
+    "explanation": "3 + 1 + 3 + 3 = 10 steps in all.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lsp-track-detour-shortcut",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/logic.ts"
+    },
+    "skills": [
+      "CS-SHORTEST-PATH",
+      "MATH-OA-ADD-SUB"
+    ],
+    "language": "en",
+    "prompt": "The numbers show minutes for each section of a track. What is the fastest time from Start to Finish?",
+    "visual": {
+      "kind": "network",
+      "nodes": [
+        {
+          "id": "S",
+          "label": "🏁",
+          "x": 0,
+          "y": 50
+        },
+        {
+          "id": "T",
+          "label": "⬆️",
+          "x": 50,
+          "y": 0
+        },
+        {
+          "id": "B",
+          "label": "⬇️",
+          "x": 50,
+          "y": 100
+        },
+        {
+          "id": "F",
+          "label": "🏆",
+          "x": 100,
+          "y": 50
+        }
+      ],
+      "edges": [
+        {
+          "from": "S",
+          "to": "T",
+          "weight": 4
+        },
+        {
+          "from": "T",
+          "to": "F",
+          "weight": 5
+        },
+        {
+          "from": "S",
+          "to": "B",
+          "weight": 2
+        },
+        {
+          "from": "B",
+          "to": "F",
+          "weight": 6
+        },
+        {
+          "from": "B",
+          "to": "T",
+          "weight": 1
+        }
+      ]
+    },
+    "hint": "Don't forget paths that cross in the middle (⬇️ to ⬆️).",
+    "answer": {
+      "type": "numeric",
+      "value": 8,
+      "unit": "minutes"
+    },
+    "explanation": "Top path: 4 + 5 = 9. Bottom path: 2 + 6 = 8. Crossing in the middle (2 + 1 + 5) = 8 minutes. Fastest time is 8 minutes.",
+    "difficulty": {
+      "band": 4,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lsp-city-blocks-4-3",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/logic.ts"
+    },
+    "skills": [
+      "CS-SHORTEST-PATH",
+      "LOGIC-GRID"
+    ],
+    "language": "en",
+    "prompt": "You can only walk along the streets (right or up). The library is 4 blocks right and 3 blocks up from home. What is the fewest blocks to walk?",
+    "visual": {
+      "kind": "grid",
+      "rows": [
+        [
+          "·",
+          "·",
+          "·",
+          "·",
+          "📚"
+        ],
+        [
+          "·",
+          "·",
+          "·",
+          "·",
+          "·"
+        ],
+        [
+          "·",
+          "·",
+          "·",
+          "·",
+          "·"
+        ],
+        [
+          "🏠",
+          "·",
+          "·",
+          "·",
+          "·"
+        ]
+      ]
+    },
+    "answer": {
+      "type": "numeric",
+      "value": 7,
+      "unit": "blocks"
+    },
+    "explanation": "Every shortest route moves 4 blocks right and 3 blocks up. 4 + 3 = 7 blocks.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lsp-city-blocks-5-1",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/logic.ts"
+    },
+    "skills": [
+      "CS-SHORTEST-PATH",
+      "LOGIC-GRID"
+    ],
+    "language": "en",
+    "prompt": "The pizza shop is 5 blocks right and 1 block up from the park. Walking only along streets, what is the fewest blocks?",
+    "answer": {
+      "type": "numeric",
+      "value": 6,
+      "unit": "blocks"
+    },
+    "explanation": "5 blocks right plus 1 block up = 6 blocks total.",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lsp-three-way-bus",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/logic.ts"
+    },
+    "skills": [
+      "CS-SHORTEST-PATH",
+      "MATH-OA-ADD-SUB"
+    ],
+    "language": "en",
+    "prompt": "To reach the museum: Bus A takes 4 + 7 minutes, Bus B takes 5 + 5 minutes, and Bus C takes 3 + 9 minutes. Which bus is fastest?",
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "Bus B (10 minutes)",
+        "Bus A (11 minutes)",
+        "Bus C (12 minutes)",
+        "They all tie"
+      ],
+      "correctIndex": 0
+    },
+    "explanation": "Bus A: 4 + 7 = 11 min. Bus B: 5 + 5 = 10 min. Bus C: 3 + 9 = 12 min. Bus B is fastest at 10 minutes.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lsp-bridge-shortcut-save",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/logic.ts"
+    },
+    "skills": [
+      "CS-SHORTEST-PATH",
+      "MATH-OA-ADD-SUB"
+    ],
+    "language": "en",
+    "prompt": "Going around the lake takes 6 + 6 minutes. Taking the new bridge takes 4 + 3 minutes. How many minutes do you save?",
+    "answer": {
+      "type": "numeric",
+      "value": 5,
+      "unit": "minutes"
+    },
+    "explanation": "Around the lake: 6 + 6 = 12 minutes. Bridge: 4 + 3 = 7 minutes. 12 - 7 = 5 minutes saved.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lsp-pit-map-fastest",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/logic.ts"
+    },
+    "skills": [
+      "CS-SHORTEST-PATH",
+      "MATH-OA-ADD-SUB"
+    ],
+    "language": "en",
+    "prompt": "A race car must go from Home (🏠) to the Track (🏁). What is the shortest total distance?",
+    "visual": {
+      "kind": "network",
+      "nodes": [
+        {
+          "id": "H",
+          "label": "🏠",
+          "x": 0,
+          "y": 50
+        },
+        {
+          "id": "A",
+          "label": "A",
+          "x": 33,
+          "y": 15
+        },
+        {
+          "id": "B",
+          "label": "B",
+          "x": 33,
+          "y": 85
+        },
+        {
+          "id": "C",
+          "label": "C",
+          "x": 66,
+          "y": 50
+        },
+        {
+          "id": "T",
+          "label": "🏁",
+          "x": 100,
+          "y": 50
+        }
+      ],
+      "edges": [
+        {
+          "from": "H",
+          "to": "A",
+          "weight": 3
+        },
+        {
+          "from": "H",
+          "to": "B",
+          "weight": 5
+        },
+        {
+          "from": "A",
+          "to": "C",
+          "weight": 2
+        },
+        {
+          "from": "B",
+          "to": "C",
+          "weight": 1
+        },
+        {
+          "from": "A",
+          "to": "T",
+          "weight": 8
+        },
+        {
+          "from": "C",
+          "to": "T",
+          "weight": 4
+        }
+      ]
+    },
+    "hint": "Compare H -> A -> T, H -> A -> C -> T, and H -> B -> C -> T.",
+    "answer": {
+      "type": "numeric",
+      "value": 9
+    },
+    "explanation": "H -> A -> T is 11. H -> B -> C -> T is 10. H -> A -> C -> T is 3 + 2 + 4 = 9, the shortest route.",
+    "difficulty": {
+      "band": 4,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
   }
 ]

@@ -15,12 +15,24 @@ data class SessionOptions(
     val themeSkills: Set<String>? = null,
     val onlySkills: Set<String>? = null,
     val pureCategory: Boolean = false,
+    val nowMs: Long = System.currentTimeMillis(),
 )
+
+object FocusQuest {
+    const val IXL_CATEGORY_KEY = "focus:ixl"
+
+    fun isIxlSkill(code: String): Boolean =
+        code.startsWith("MATH-MD-") ||
+            code == "MATH-GEO-QUADRILATERALS" ||
+            code == "MATH-NBT-ROUNDING" ||
+            code == "LANG-EN-OPINION-EVIDENCE"
+}
 
 object SessionSelector {
     const val SESSION_SIZE = 8
     const val THEMED_CORE_ITEMS = 3
     const val WORKING_BAND_WINDOW = 8
+    const val RECENT_QUESTION_COOLDOWN_MS = 10L * 60L * 1000L
 
     private const val MIN_CONVENTION_ITEMS = 3
     private const val MIN_NEW_ITEMS = 1
@@ -130,13 +142,25 @@ object SessionSelector {
                 }
             }
 
-            val isStretch = band == working + 1
+            val primaryStrand = skillByCode[question.skills.firstOrNull()]?.strand ?: skill.strand
+            val primaryWorking = workingBands[primaryStrand] ?: startingBandFor(primaryStrand)
+            val isStretch = band == primaryWorking + 1
             when {
                 band == targetBand -> score += 10.0
                 band == targetBand - 1 -> score += 5.0
                 band < targetBand - 1 -> score -= 15.0
                 band > working + 1 -> score -= 30.0
             }
+
+            // Gentle steering for ordinary sessions: favor untouched non-Humanities skills in the new-skill slot
+            // and nudge Measurement & Data slightly ahead when learning or due for review.
+            if (onlySkills == null && state.status == SkillStatus.NEW && skill.strand != "HUMANITIES") score += 10.0
+            if (onlySkills == null && skill.strand == "MEASUREMENT_DATA" && (state.status == SkillStatus.LEARNING || state.status == SkillStatus.REVIEW_DUE)) score += 6.0
+
+            // Avoid immediate back-to-back repeats within 10 minutes whenever other questions exist in the pool.
+            val elapsedMs = if (last != null) options.nowMs - last.answeredAtMs else Long.MAX_VALUE
+            if (elapsedMs in 0 until RECENT_QUESTION_COOLDOWN_MS) score -= 60.0
+
             score += jitterFor(skill.code) + random() * 0.5
 
             val answeredToday = last?.localDate == today

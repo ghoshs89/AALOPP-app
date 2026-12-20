@@ -67,10 +67,12 @@ object SpeechFormatter {
             val lang = when (question.language) {
                 "es" -> "es-ES"
                 "fr" -> "fr-FR"
+                "bn" -> "bn-IN"
                 else -> "en-US"
             }
             for (c in question.answer.choices) {
-                parts += SpeechPart(speakable(c), lang)
+                val cleaned = if (question.language == "bn") c.replace(Regex("\\s*\\([^)]*\\)\\s*"), " ") else c
+                parts += SpeechPart(speakable(cleaned), lang)
             }
         }
         return parts
@@ -132,11 +134,19 @@ class TtsController(context: Context) {
         }
     }
 
-    fun speak(text: String, lang: String = "en-US") {
-        speakParts(listOf(SpeechPart(text, lang)))
+    fun isLanguageAvailable(lang: String): Boolean {
+        val engine = tts ?: return false
+        if (!isReady) return false
+        return runCatching {
+            engine.isLanguageAvailable(Locale.forLanguageTag(lang)) >= TextToSpeech.LANG_AVAILABLE
+        }.getOrDefault(false)
     }
 
-    fun speakParts(parts: List<SpeechPart>) {
+    fun speak(text: String, lang: String = "en-US", rate: Float? = null) {
+        speakParts(listOf(SpeechPart(text, lang)), rateOverride = rate)
+    }
+
+    fun speakParts(parts: List<SpeechPart>, rateOverride: Float? = null) {
         val engine = tts ?: return
         if (!isReady || parts.isEmpty()) return
         runCatching {
@@ -145,6 +155,8 @@ class TtsController(context: Context) {
                 if (part.text.isBlank()) return@forEachIndexed
                 val locale = Locale.forLanguageTag(part.lang)
                 engine.language = locale
+                val rate = rateOverride ?: if (part.lang.startsWith("en")) 0.95f else 0.85f
+                engine.setSpeechRate(rate)
                 val mode = if (index == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
                 engine.speak(part.text, mode, null, "pq_${System.nanoTime()}_$index")
             }

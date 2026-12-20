@@ -587,6 +587,26 @@
     ]
   },
   {
+    "code": "LANG-BN-WORDS",
+    "name": "Bengali words",
+    "domain": "LANGUAGES",
+    "strand": "LANGUAGE",
+    "tier": 1,
+    "isConvention": false,
+    "prerequisites": []
+  },
+  {
+    "code": "LANG-BN-PHRASES",
+    "name": "Bengali phrases",
+    "domain": "LANGUAGES",
+    "strand": "LANGUAGE",
+    "tier": 2,
+    "isConvention": false,
+    "prerequisites": [
+      "LANG-BN-WORDS"
+    ]
+  },
+  {
     "code": "WORLD-FLAGS",
     "name": "Flags of the world",
     "domain": "HUMANITIES",

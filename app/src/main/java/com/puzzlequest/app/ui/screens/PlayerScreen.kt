@@ -159,6 +159,7 @@ fun PlayerScreen(
             val langTag = when (languageCode) {
                 "es" -> "es-ES"
                 "fr" -> "fr-FR"
+                "bn" -> "bn-IN"
                 else -> "en-US"
             }
             val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
@@ -548,10 +549,12 @@ fun PlayerScreen(
                                     question = question,
                                     state = state,
                                     ttsReady = ttsReady,
+                                    listenLanguageAvailable = question.listen?.let { viewModel.isListenLanguageAvailable(it.lang) } ?: true,
                                     isListening = isListening,
                                     recognizerAvailable = recognizerAvailable,
                                     onReadAloud = { viewModel.readQuestionAloud() },
-                                    onHearForeign = { viewModel.hearForeignPrompt() },
+                                    onHearForeign = { viewModel.hearForeignPrompt(slow = false) },
+                                    onHearForeignSlow = { viewModel.hearForeignPrompt(slow = true) },
                                     onToggleScratchpad = { viewModel.toggleScratchpad() },
                                     onTogglePaper = { viewModel.toggleUsingPaper() },
                                     onScratchStrokesChanged = { viewModel.updateScratchStrokes(it) },
@@ -593,10 +596,12 @@ private fun QuestionContent(
     question: Question,
     state: PlayerUiState,
     ttsReady: Boolean,
+    listenLanguageAvailable: Boolean,
     isListening: Boolean,
     recognizerAvailable: Boolean,
     onReadAloud: () -> Unit,
     onHearForeign: () -> Unit,
+    onHearForeignSlow: () -> Unit,
     onToggleScratchpad: () -> Unit,
     onTogglePaper: () -> Unit,
     onScratchStrokesChanged: (Int) -> Unit,
@@ -720,16 +725,44 @@ private fun QuestionContent(
 
         question.listen?.let { listen ->
             if (ttsReady) {
-                Button(
-                    onClick = onHearForeign,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = QuestColors.Ink,
-                        contentColor = QuestColors.Cream,
-                    ),
-                    shape = RoundedCornerShape(16.dp),
-                    modifier = Modifier.testTag("hear_it_button"),
-                ) {
-                    Text("🔊 ${stringResource(R.string.hear_it)}", fontWeight = FontWeight.Bold, fontSize = 17.sp)
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Button(
+                            onClick = onHearForeign,
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = QuestColors.Ink,
+                                contentColor = QuestColors.Cream,
+                            ),
+                            shape = RoundedCornerShape(16.dp),
+                            modifier = Modifier.testTag("hear_it_button"),
+                        ) {
+                            Text("🔊 ${stringResource(R.string.hear_it)}", fontWeight = FontWeight.Bold, fontSize = 17.sp)
+                        }
+                        Button(
+                            onClick = onHearForeignSlow,
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = QuestColors.PaperSoft,
+                                contentColor = QuestColors.Ink,
+                            ),
+                            shape = RoundedCornerShape(16.dp),
+                            modifier = Modifier
+                                .border(1.5.dp, QuestColors.Ink.copy(alpha = 0.2f), RoundedCornerShape(16.dp))
+                                .testTag("hear_it_slow_button"),
+                        ) {
+                            Text("🐢 Slow", fontWeight = FontWeight.Bold, fontSize = 17.sp)
+                        }
+                    }
+                    if (!listenLanguageAvailable) {
+                        Text(
+                            text = "No ${listen.lang} voice pack is installed on this tablet, so audio may sound accented or silent.",
+                            color = QuestColors.Ink.copy(alpha = 0.72f),
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
                 }
             } else {
                 Text(

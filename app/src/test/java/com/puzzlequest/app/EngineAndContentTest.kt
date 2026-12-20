@@ -10,10 +10,12 @@ import com.puzzlequest.app.data.model.Theme
 import com.puzzlequest.app.engine.AttemptRecord
 import com.puzzlequest.app.engine.DailyChallengeEngine
 import com.puzzlequest.app.engine.Dates
+import com.puzzlequest.app.engine.FocusQuest
 import com.puzzlequest.app.engine.Grading
 import com.puzzlequest.app.engine.PlayerResponse
 import com.puzzlequest.app.engine.SessionOptions
 import com.puzzlequest.app.engine.SessionSelector
+import com.puzzlequest.app.engine.SpeechFormatter
 import com.puzzlequest.app.update.latestUpdate
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -52,9 +54,9 @@ class EngineAndContentTest {
     @Test
     fun allBundledContentFilesDeserializeCleanly() {
         val (skills, themes, questions) = loadAllContent()
-        assertEquals(66, skills.size)
+        assertEquals(68, skills.size)
         assertEquals(3, themes.size)
-        assertEquals(874, questions.size)
+        assertEquals(974, questions.size)
         val skillCodes = skills.map { it.code }.toSet()
         for (q in questions) {
             assertTrue("Question ${q.id} has empty skills", q.skills.isNotEmpty())
@@ -220,5 +222,68 @@ class EngineAndContentTest {
         assertEquals(10202, found.code)
         assertEquals(sha, found.sha256)
         assertNull(latestUpdate(body, installedCode = 10202))
+    }
+
+    @Test
+    fun bengaliSpeechStripsTransliterationAndUsesBnIn() {
+        val (_, _, questions) = loadAllContent()
+        val q = questions.first { it.id == "lang-bn-say-book" }
+        val parts = SpeechFormatter.questionSpeechParts(q)
+        val choiceParts = parts.drop(1)
+        assertTrue(choiceParts.isNotEmpty())
+        assertTrue(choiceParts.all { it.lang == "bn-IN" })
+        for (p in choiceParts) {
+            assertFalse(p.text.contains("("))
+            assertFalse(p.text.contains(")"))
+            assertFalse(Regex("[A-Za-z]").containsMatchIn(p.text))
+        }
+    }
+
+    @Test
+    fun focusQuestAndRecentCooldownWorkInSessionSelector() {
+        val (skills, _, questions) = loadAllContent()
+        val reviewed = questions.filter { it.reviewStatus == "reviewed" }
+        val focusSkills = skills.filter { FocusQuest.isIxlSkill(it.code) }.map { it.code }.toSet()
+        assertTrue("MATH-MD-BAR-GRAPH" in focusSkills)
+        assertTrue("MATH-GEO-QUADRILATERALS" in focusSkills)
+        assertTrue("MATH-NBT-ROUNDING" in focusSkills)
+        assertTrue("LANG-EN-OPINION-EVIDENCE" in focusSkills)
+
+        val focusPlan = SessionSelector.selectSession(
+            questions = reviewed,
+            skills = skills,
+            attempts = emptyList(),
+            today = "2026-12-20",
+            random = { Random(12).nextDouble() },
+            options = SessionOptions(onlySkills = focusSkills, pureCategory = true),
+        )
+        assertEquals(SessionSelector.SESSION_SIZE, focusPlan.picks.size)
+        val byId = reviewed.associateBy { it.id }
+        for (pick in focusPlan.picks) {
+            assertTrue(byId[pick.questionId]!!.skills.any { it in focusSkills })
+        }
+
+        val barPool = reviewed.filter { "MATH-MD-BAR-GRAPH" in it.skills }.take(8)
+        assertTrue(barPool.size >= 8)
+        val nowMs = 1_700_000_000_000L
+        val recentAttempts = barPool.mapIndexed { idx, q ->
+            AttemptRecord(
+                questionId = q.id,
+                isCorrect = idx != 0,
+                answeredAtMs = if (idx == 0) nowMs - 2 * 60 * 1000L else nowMs - 2 * 60 * 60 * 1000L,
+                localDate = "2026-12-20",
+            )
+        }
+        val cdPlan = SessionSelector.selectSession(
+            questions = barPool,
+            skills = skills,
+            attempts = recentAttempts,
+            today = "2026-12-20",
+            random = { Random(7).nextDouble() },
+            size = 4,
+            options = SessionOptions(onlySkills = setOf("MATH-MD-BAR-GRAPH"), pureCategory = true, nowMs = nowMs),
+        )
+        assertEquals(4, cdPlan.picks.size)
+        assertFalse(cdPlan.picks.any { it.questionId == barPool[0].id })
     }
 }

@@ -924,6 +924,199 @@
     "reviewStatus": "reviewed"
   },
   {
+    "id": "b2l-count-icecream-2x3",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/batch2.ts"
+    },
+    "skills": [
+      "LOGIC-COUNT-WAYS",
+      "MATH-OA-MULT"
+    ],
+    "language": "en",
+    "prompt": "An ice cream shop has 2 cones (cup, waffle) and 3 flavors (vanilla, chocolate, mango). How many different 1-scoop treats can you order?",
+    "hint": "Pair each cone with all 3 flavors, then add (or multiply 2 × 3).",
+    "answer": {
+      "type": "numeric",
+      "value": 6,
+      "unit": "treats"
+    },
+    "explanation": "Cup goes with 3 flavors, waffle goes with 3 flavors. 2 × 3 = 6 treats.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "b2l-count-helmets-4x2",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/batch2.ts"
+    },
+    "skills": [
+      "LOGIC-COUNT-WAYS",
+      "MATH-OA-MULT"
+    ],
+    "language": "en",
+    "prompt": "A driver has 4 racing suits and 2 helmets. How many suit-and-helmet combos can the driver wear?",
+    "answer": {
+      "type": "numeric",
+      "value": 8,
+      "unit": "combos"
+    },
+    "explanation": "Each of the 4 suits pairs with 2 helmets. 4 × 2 = 8 combos.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "b2l-count-car-color-wheel",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/batch2.ts"
+    },
+    "skills": [
+      "LOGIC-COUNT-WAYS",
+      "MATH-OA-MULT"
+    ],
+    "language": "en",
+    "prompt": "You are building a toy race car with 3 paint colors and 3 wheel styles. How many different race cars can you make?",
+    "answer": {
+      "type": "numeric",
+      "value": 9,
+      "unit": "cars"
+    },
+    "explanation": "Each of the 3 paint colors works with all 3 wheel styles. 3 × 3 = 9 different cars.",
+    "difficulty": {
+      "band": 4,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "b2l-count-handshakes-3",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/batch2.ts"
+    },
+    "skills": [
+      "LOGIC-COUNT-WAYS"
+    ],
+    "language": "en",
+    "prompt": "Three friends (Ava, Leo, Mia) each shake hands with every other friend once. How many handshakes happen in all?",
+    "hint": "List each pair: Ava-Leo, Ava-Mia, Leo-Mia.",
+    "answer": {
+      "type": "numeric",
+      "value": 3,
+      "unit": "handshakes"
+    },
+    "explanation": "There are 3 pairs: Ava-Leo, Ava-Mia, and Leo-Mia. So 3 handshakes in all.",
+    "difficulty": {
+      "band": 3,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "b2l-count-handshakes-5",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/batch2.ts"
+    },
+    "skills": [
+      "LOGIC-COUNT-WAYS"
+    ],
+    "language": "en",
+    "prompt": "Five racers high-five every other racer once. How many high-fives happen in all?",
+    "hint": "Racer 1 gives 4 new high-fives, Racer 2 gives 3 new ones, Racer 3 gives 2, Racer 4 gives 1.",
+    "answer": {
+      "type": "numeric",
+      "value": 10,
+      "unit": "high-fives"
+    },
+    "explanation": "4 + 3 + 2 + 1 = 10 high-fives in all.",
+    "difficulty": {
+      "band": 5,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "b2l-count-orders-two-cars",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/batch2.ts"
+    },
+    "skills": [
+      "LOGIC-COUNT-WAYS"
+    ],
+    "language": "en",
+    "prompt": "In how many different orders can a bus and a van park in a row of 2 spaces?",
+    "answer": {
+      "type": "numeric",
+      "value": 2,
+      "unit": "orders"
+    },
+    "explanation": "Bus then van, or van then bus. There are 2 orders.",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "b2l-count-two-digit-codes",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/batch2.ts"
+    },
+    "skills": [
+      "LOGIC-COUNT-WAYS",
+      "MATH-NBT-PLACE-VALUE"
+    ],
+    "language": "en",
+    "prompt": "How many different 2-digit numbers can you make using the digits 1, 2, and 3 if you can NOT repeat a digit?",
+    "hint": "Pick the first digit (3 choices), then pick a different second digit (2 choices).",
+    "answer": {
+      "type": "numeric",
+      "value": 6,
+      "unit": "numbers"
+    },
+    "explanation": "They are 12, 13, 21, 23, 31, and 32. 3 × 2 = 6 numbers.",
+    "difficulty": {
+      "band": 4,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "b2l-count-paths-2-then-4",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/batch2.ts"
+    },
+    "skills": [
+      "LOGIC-COUNT-WAYS",
+      "MATH-OA-MULT"
+    ],
+    "language": "en",
+    "prompt": "There are 2 roads from Home to the Bridge, and 4 roads from the Bridge to the Park. How many different routes go from Home to the Park?",
+    "answer": {
+      "type": "numeric",
+      "value": 8,
+      "unit": "routes"
+    },
+    "explanation": "For each of the 2 first roads, you can pick any of the 4 second roads. 2 × 4 = 8 routes.",
+    "difficulty": {
+      "band": 4,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
     "id": "b2l-square-numbers-pattern",
     "source": {
       "kind": "original",

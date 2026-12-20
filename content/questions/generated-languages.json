@@ -790,6 +790,166 @@
     "reviewStatus": "reviewed"
   },
   {
+    "id": "lang-es-phrase-yes",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-ES-PHRASES"
+    ],
+    "language": "en",
+    "prompt": "Listen to the Spanish. What does it mean?",
+    "listen": {
+      "text": "sí",
+      "lang": "es-ES"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "Yes",
+        "Good night",
+        "No",
+        "Sorry"
+      ],
+      "correctIndex": 0
+    },
+    "explanation": "\"sí\" means \"yes\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-es-phrase-no",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-ES-PHRASES"
+    ],
+    "language": "en",
+    "prompt": "Listen to the Spanish. What does it mean?",
+    "listen": {
+      "text": "no",
+      "lang": "es-ES"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "Yes",
+        "Sorry",
+        "No",
+        "You're welcome"
+      ],
+      "correctIndex": 2
+    },
+    "explanation": "\"no\" means \"no\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-es-phrase-sorry",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-ES-PHRASES"
+    ],
+    "language": "en",
+    "prompt": "Listen to the Spanish. What does it mean?",
+    "listen": {
+      "text": "lo siento",
+      "lang": "es-ES"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "No",
+        "You're welcome",
+        "Sorry",
+        "Well done"
+      ],
+      "correctIndex": 2
+    },
+    "explanation": "\"lo siento\" means \"sorry\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-es-phrase-you-re-welcome",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-ES-PHRASES"
+    ],
+    "language": "en",
+    "prompt": "Listen to the Spanish. What does it mean?",
+    "listen": {
+      "text": "de nada",
+      "lang": "es-ES"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "You're welcome",
+        "Sorry",
+        "Well done",
+        "Hello"
+      ],
+      "correctIndex": 0
+    },
+    "explanation": "\"de nada\" means \"you're welcome\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-es-phrase-well-done",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-ES-PHRASES"
+    ],
+    "language": "en",
+    "prompt": "Listen to the Spanish. What does it mean?",
+    "listen": {
+      "text": "muy bien",
+      "lang": "es-ES"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "You're welcome",
+        "Hello",
+        "Goodbye",
+        "Well done"
+      ],
+      "correctIndex": 3
+    },
+    "explanation": "\"muy bien\" means \"well done\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
     "id": "lang-es-phrase-when-given-a-gift",
     "source": {
       "kind": "original",
@@ -818,6 +978,41 @@
       "correctIndex": 1
     },
     "explanation": "When someone gives you something, you say thank you. In Spanish that is \"gracias\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-es-phrase-when-bump",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-ES-PHRASES"
+    ],
+    "language": "es",
+    "prompt": "You accidentally bump into a friend. What do you say in Spanish? Tap your answer. If you see the 🎤 button, you can say it instead.",
+    "visual": {
+      "kind": "emoji",
+      "lines": [
+        "🤝"
+      ]
+    },
+    "voiceAnswer": true,
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "gracias",
+        "por favor",
+        "buenas noches",
+        "lo siento"
+      ],
+      "correctIndex": 3
+    },
+    "explanation": "When you bump into someone by mistake, you say sorry. In Spanish that is \"lo siento\".",
     "difficulty": {
       "band": 2,
       "basis": "author-estimate"
@@ -1325,6 +1520,166 @@
     "reviewStatus": "reviewed"
   },
   {
+    "id": "lang-fr-phrase-yes",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-FR-PHRASES"
+    ],
+    "language": "en",
+    "prompt": "Listen to the French. What does it mean?",
+    "listen": {
+      "text": "oui",
+      "lang": "fr-FR"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "Yes",
+        "Good night",
+        "No",
+        "Sorry"
+      ],
+      "correctIndex": 0
+    },
+    "explanation": "\"oui\" means \"yes\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-fr-phrase-no",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-FR-PHRASES"
+    ],
+    "language": "en",
+    "prompt": "Listen to the French. What does it mean?",
+    "listen": {
+      "text": "non",
+      "lang": "fr-FR"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "Yes",
+        "Sorry",
+        "No",
+        "You're welcome"
+      ],
+      "correctIndex": 2
+    },
+    "explanation": "\"non\" means \"no\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-fr-phrase-sorry",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-FR-PHRASES"
+    ],
+    "language": "en",
+    "prompt": "Listen to the French. What does it mean?",
+    "listen": {
+      "text": "pardon",
+      "lang": "fr-FR"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "No",
+        "You're welcome",
+        "Sorry",
+        "Well done"
+      ],
+      "correctIndex": 2
+    },
+    "explanation": "\"pardon\" means \"sorry\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-fr-phrase-you-re-welcome",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-FR-PHRASES"
+    ],
+    "language": "en",
+    "prompt": "Listen to the French. What does it mean?",
+    "listen": {
+      "text": "de rien",
+      "lang": "fr-FR"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "You're welcome",
+        "Sorry",
+        "Well done",
+        "Hello"
+      ],
+      "correctIndex": 0
+    },
+    "explanation": "\"de rien\" means \"you're welcome\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-fr-phrase-well-done",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-FR-PHRASES"
+    ],
+    "language": "en",
+    "prompt": "Listen to the French. What does it mean?",
+    "listen": {
+      "text": "bravo",
+      "lang": "fr-FR"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "You're welcome",
+        "Hello",
+        "Goodbye",
+        "Well done"
+      ],
+      "correctIndex": 3
+    },
+    "explanation": "\"bravo\" means \"well done\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
     "id": "lang-fr-phrase-when-given-a-gift",
     "source": {
       "kind": "original",
@@ -1353,6 +1708,763 @@
       "correctIndex": 1
     },
     "explanation": "When someone gives you something, you say thank you. In French that is \"merci\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-fr-phrase-when-bump",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-FR-PHRASES"
+    ],
+    "language": "fr",
+    "prompt": "You accidentally bump into a friend. What do you say in French? Tap your answer. If you see the 🎤 button, you can say it instead.",
+    "visual": {
+      "kind": "emoji",
+      "lines": [
+        "🤝"
+      ]
+    },
+    "voiceAnswer": true,
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "merci",
+        "s'il vous plaît",
+        "bonne nuit",
+        "pardon"
+      ],
+      "correctIndex": 3
+    },
+    "explanation": "When you bump into someone by mistake, you say sorry. In French that is \"pardon\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-bn-hear-dog",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-BN-WORDS"
+    ],
+    "language": "en",
+    "prompt": "Listen to the Bengali word. Which picture does it name?",
+    "listen": {
+      "text": "কুকুর",
+      "lang": "bn-IN"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "🐶 Dog",
+        "🐱 Cat",
+        "🍎 Apple",
+        "🏠 House"
+      ],
+      "correctIndex": 0
+    },
+    "explanation": "\"কুকুর (Kukur)\" is Bengali for dog.",
+    "difficulty": {
+      "band": 1,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-bn-hear-cat",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-BN-WORDS"
+    ],
+    "language": "en",
+    "prompt": "Listen to the Bengali word. Which picture does it name?",
+    "listen": {
+      "text": "বিড়াল",
+      "lang": "bn-IN"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "🍎 Apple",
+        "🏠 House",
+        "🐱 Cat",
+        "☀️ Sun"
+      ],
+      "correctIndex": 2
+    },
+    "explanation": "\"বিড়াল (Biral)\" is Bengali for cat.",
+    "difficulty": {
+      "band": 1,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-bn-hear-apple",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-BN-WORDS"
+    ],
+    "language": "en",
+    "prompt": "Listen to the Bengali word. Which picture does it name?",
+    "listen": {
+      "text": "আপেল",
+      "lang": "bn-IN"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "🏠 House",
+        "☀️ Sun",
+        "🍎 Apple",
+        "📖 Book"
+      ],
+      "correctIndex": 2
+    },
+    "explanation": "\"আপেল (Apel)\" is Bengali for apple.",
+    "difficulty": {
+      "band": 1,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-bn-hear-house",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-BN-WORDS"
+    ],
+    "language": "en",
+    "prompt": "Listen to the Bengali word. Which picture does it name?",
+    "listen": {
+      "text": "বাড়ি",
+      "lang": "bn-IN"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "☀️ Sun",
+        "📖 Book",
+        "🏠 House",
+        "🐦 Bird"
+      ],
+      "correctIndex": 2
+    },
+    "explanation": "\"বাড়ি (Bari)\" is Bengali for house.",
+    "difficulty": {
+      "band": 1,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-bn-hear-sun",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-BN-WORDS"
+    ],
+    "language": "en",
+    "prompt": "Listen to the Bengali word. Which picture does it name?",
+    "listen": {
+      "text": "সূর্য",
+      "lang": "bn-IN"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "☀️ Sun",
+        "📖 Book",
+        "🐦 Bird",
+        "🐶 Dog"
+      ],
+      "correctIndex": 0
+    },
+    "explanation": "\"সূর্য (Shurjo)\" is Bengali for sun.",
+    "difficulty": {
+      "band": 1,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-bn-say-book",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-BN-WORDS"
+    ],
+    "language": "bn",
+    "prompt": "What is this in Bengali? Tap your answer.",
+    "visual": {
+      "kind": "emoji",
+      "lines": [
+        "📖"
+      ]
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "বই (Boi)",
+        "কুকুর (Kukur)",
+        "বিড়াল (Biral)",
+        "আপেল (Apel)"
+      ],
+      "correctIndex": 0
+    },
+    "explanation": "Book in Bengali is \"বই (Boi)\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-bn-say-bird",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-BN-WORDS"
+    ],
+    "language": "bn",
+    "prompt": "What is this in Bengali? Tap your answer.",
+    "visual": {
+      "kind": "emoji",
+      "lines": [
+        "🐦"
+      ]
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "বিড়াল (Biral)",
+        "আপেল (Apel)",
+        "পাখি (Pakhi)",
+        "বাড়ি (Bari)"
+      ],
+      "correctIndex": 2
+    },
+    "explanation": "Bird in Bengali is \"পাখি (Pakhi)\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-bn-say-blue",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-BN-WORDS"
+    ],
+    "language": "bn",
+    "prompt": "What is this color in Bengali? Tap your answer.",
+    "visual": {
+      "kind": "emoji",
+      "lines": [
+        "🔵"
+      ]
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "হলুদ (Holud)",
+        "নীল (Neel)",
+        "লাল (Laal)",
+        "সবুজ (Shobuj)"
+      ],
+      "correctIndex": 1
+    },
+    "explanation": "Blue in Bengali is \"নীল (Neel)\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-bn-say-yellow",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-BN-WORDS"
+    ],
+    "language": "bn",
+    "prompt": "What is this color in Bengali? Tap your answer.",
+    "visual": {
+      "kind": "emoji",
+      "lines": [
+        "🟡"
+      ]
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "লাল (Laal)",
+        "হলুদ (Holud)",
+        "নীল (Neel)",
+        "সবুজ (Shobuj)"
+      ],
+      "correctIndex": 1
+    },
+    "explanation": "Yellow in Bengali is \"হলুদ (Holud)\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-bn-count-3",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-BN-WORDS",
+      "MATH-NBT-COUNTING"
+    ],
+    "language": "bn",
+    "prompt": "How many soccer balls are there? Answer in Bengali.",
+    "visual": {
+      "kind": "emoji",
+      "lines": [
+        "⚽⚽⚽"
+      ]
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "দুই (Dui)",
+        "চার (Char)",
+        "তিন (Tin)",
+        "পাঁচ (Panch)"
+      ],
+      "correctIndex": 2
+    },
+    "explanation": "There are 3 balls. 3 in Bengali is \"তিন (Tin)\". Counting: এক (Ek), দুই (Dui), তিন (Tin).",
+    "difficulty": {
+      "band": 1,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-bn-count-4",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-BN-WORDS",
+      "MATH-NBT-COUNTING"
+    ],
+    "language": "bn",
+    "prompt": "How many soccer balls are there? Answer in Bengali.",
+    "visual": {
+      "kind": "emoji",
+      "lines": [
+        "⚽⚽⚽⚽"
+      ]
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "তিন (Tin)",
+        "পাঁচ (Panch)",
+        "এক (Ek)",
+        "চার (Char)"
+      ],
+      "correctIndex": 3
+    },
+    "explanation": "There are 4 balls. 4 in Bengali is \"চার (Char)\". Counting: এক (Ek), দুই (Dui), তিন (Tin), চার (Char).",
+    "difficulty": {
+      "band": 1,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-bn-phrase-hello",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-BN-PHRASES"
+    ],
+    "language": "en",
+    "prompt": "Listen to the Bengali. What does it mean?",
+    "listen": {
+      "text": "নমস্কার",
+      "lang": "bn-IN"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "Goodbye",
+        "Thank you",
+        "Please",
+        "Hello"
+      ],
+      "correctIndex": 3
+    },
+    "explanation": "\"নমস্কার (Nomoshkar)\" means \"hello\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-bn-phrase-goodbye",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-BN-PHRASES"
+    ],
+    "language": "en",
+    "prompt": "Listen to the Bengali. What does it mean?",
+    "listen": {
+      "text": "বিদায়",
+      "lang": "bn-IN"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "Goodbye",
+        "Thank you",
+        "Please",
+        "Good night"
+      ],
+      "correctIndex": 0
+    },
+    "explanation": "\"বিদায় (Biday)\" means \"goodbye\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-bn-phrase-thank-you",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-BN-PHRASES"
+    ],
+    "language": "en",
+    "prompt": "Listen to the Bengali. What does it mean?",
+    "listen": {
+      "text": "ধন্যবাদ",
+      "lang": "bn-IN"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "Thank you",
+        "Please",
+        "Good night",
+        "Hello"
+      ],
+      "correctIndex": 0
+    },
+    "explanation": "\"ধন্যবাদ (Dhonnobad)\" means \"thank you\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-bn-phrase-please",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-BN-PHRASES"
+    ],
+    "language": "en",
+    "prompt": "Listen to the Bengali. What does it mean?",
+    "listen": {
+      "text": "দয়া করে",
+      "lang": "bn-IN"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "Good night",
+        "Hello",
+        "Goodbye",
+        "Please"
+      ],
+      "correctIndex": 3
+    },
+    "explanation": "\"দয়া করে (Doya kore)\" means \"please\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-bn-phrase-yes",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-BN-PHRASES"
+    ],
+    "language": "en",
+    "prompt": "Listen to the Bengali. What does it mean?",
+    "listen": {
+      "text": "হ্যাঁ",
+      "lang": "bn-IN"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "Yes",
+        "Good night",
+        "No",
+        "Sorry"
+      ],
+      "correctIndex": 0
+    },
+    "explanation": "\"হ্যাঁ (Hya)\" means \"yes\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-bn-phrase-no",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-BN-PHRASES"
+    ],
+    "language": "en",
+    "prompt": "Listen to the Bengali. What does it mean?",
+    "listen": {
+      "text": "না",
+      "lang": "bn-IN"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "Yes",
+        "Sorry",
+        "No",
+        "You're welcome"
+      ],
+      "correctIndex": 2
+    },
+    "explanation": "\"না (Na)\" means \"no\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-bn-phrase-sorry",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-BN-PHRASES"
+    ],
+    "language": "en",
+    "prompt": "Listen to the Bengali. What does it mean?",
+    "listen": {
+      "text": "দুঃখিত",
+      "lang": "bn-IN"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "No",
+        "You're welcome",
+        "Sorry",
+        "Well done"
+      ],
+      "correctIndex": 2
+    },
+    "explanation": "\"দুঃখিত (Dukkhito)\" means \"sorry\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-bn-phrase-you-re-welcome",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-BN-PHRASES"
+    ],
+    "language": "en",
+    "prompt": "Listen to the Bengali. What does it mean?",
+    "listen": {
+      "text": "স্বাগতম",
+      "lang": "bn-IN"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "You're welcome",
+        "Sorry",
+        "Well done",
+        "Hello"
+      ],
+      "correctIndex": 0
+    },
+    "explanation": "\"স্বাগতম (Swagotom)\" means \"you're welcome\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-bn-phrase-well-done",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-BN-PHRASES"
+    ],
+    "language": "en",
+    "prompt": "Listen to the Bengali. What does it mean?",
+    "listen": {
+      "text": "সাবাশ",
+      "lang": "bn-IN"
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "You're welcome",
+        "Hello",
+        "Goodbye",
+        "Well done"
+      ],
+      "correctIndex": 3
+    },
+    "explanation": "\"সাবাশ (Shabash)\" means \"well done\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-bn-phrase-when-given-a-gift",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-BN-PHRASES"
+    ],
+    "language": "bn",
+    "prompt": "A friend gives you a present. What do you say in Bengali? Tap your answer.",
+    "visual": {
+      "kind": "emoji",
+      "lines": [
+        "🎁"
+      ]
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "নমস্কার (Nomoshkar)",
+        "ধন্যবাদ (Dhonnobad)",
+        "বিদায় (Biday)",
+        "দয়া করে (Doya kore)"
+      ],
+      "correctIndex": 1
+    },
+    "explanation": "When someone gives you something, you say thank you. In Bengali that is \"ধন্যবাদ (Dhonnobad)\".",
+    "difficulty": {
+      "band": 2,
+      "basis": "author-estimate"
+    },
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "lang-bn-phrase-when-bump",
+    "source": {
+      "kind": "original",
+      "ref": "scripts/generate/languages.ts"
+    },
+    "skills": [
+      "LANG-BN-PHRASES"
+    ],
+    "language": "bn",
+    "prompt": "You accidentally bump into a friend. What do you say in Bengali? Tap your answer.",
+    "visual": {
+      "kind": "emoji",
+      "lines": [
+        "🤝"
+      ]
+    },
+    "answer": {
+      "type": "choice",
+      "choices": [
+        "ধন্যবাদ (Dhonnobad)",
+        "দয়া করে (Doya kore)",
+        "শুভ রাত্রি (Shubho ratri)",
+        "দুঃখিত (Dukkhito)"
+      ],
+      "correctIndex": 3
+    },
+    "explanation": "When you bump into someone by mistake, you say sorry. In Bengali that is \"দুঃখিত (Dukkhito)\".",
     "difficulty": {
       "band": 2,
       "basis": "author-estimate"
